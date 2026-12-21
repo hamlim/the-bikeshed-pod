@@ -1,8 +1,15 @@
-import type { Track } from "#components/audio/player";
-
 import type { EpisodeMetadata, HydratedFrontmatter } from "../types";
 
 type Episode = EpisodeMetadata | HydratedFrontmatter;
+
+/** What the player in `src/site.ts` needs to know about an episode. */
+export type Track = {
+  episodeId: string;
+  title: string;
+  audioURL: string;
+  duration: number;
+  href: string;
+};
 
 export function episodePath(
   episode: Pick<Episode, "episodeId" | "slug">,
@@ -19,7 +26,6 @@ export function toTrack(episode: Episode): Track {
     episodeId: episode.episodeId,
     title: episode.title,
     audioURL: episode.audioURL,
-    captionURL: episode.captionURL,
     duration: episode.duration,
     href: episodePath(episode),
   };

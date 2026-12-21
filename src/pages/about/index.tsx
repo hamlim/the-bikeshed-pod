@@ -1,10 +1,8 @@
 import { HostList } from "#components/host-list";
-import { SiteMeta } from "#components/site-meta";
 
 export default function AboutPage() {
   return (
     <main className="wrap section page">
-      <SiteMeta title="About The Bikeshed Pod" />
       <h1>We argue about the shed</h1>
       <div className="about-text">
         <p>

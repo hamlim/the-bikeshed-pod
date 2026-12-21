@@ -1,19 +1,17 @@
-import { Link } from "waku";
-
 import { BlockText, Mark } from "#components/blocks";
 
 export function Nav() {
   return (
     <header className="site-header">
       <nav aria-label="Main">
-        <Link to="/" className="site-logo" aria-label="The Bikeshed, home">
+        <a href="/" className="site-logo" aria-label="The Bikeshed, home">
           <Mark />
           <BlockText text="BIKESHED" />
-        </Link>
+        </a>
         <div className="site-links">
-          <Link to="/episodes">Episodes</Link>
-          <Link to="/about">About</Link>
-          <Link to="/search">Search</Link>
+          <a href="/episodes">Episodes</a>
+          <a href="/about">About</a>
+          <a href="/search">Search</a>
         </div>
       </nav>
     </header>

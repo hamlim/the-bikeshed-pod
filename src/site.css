@@ -191,7 +191,7 @@ h2 {
   width: 100%;
 }
 
-.shed-coat {
+.shed-painting .shed-coat rect {
   transform-box: fill-box;
   transform-origin: top;
   animation: paint-down 0.55s cubic-bezier(0.6, 0, 0.3, 1) backwards;
@@ -226,7 +226,7 @@ h2 {
   stroke-width: 11;
 }
 
-.shed-wheel-on {
+.shed-riding .shed-wheel {
   animation: wheel 3s linear infinite;
 }
 
@@ -339,7 +339,7 @@ h2 {
   margin-top: 1.5rem;
 }
 
-.hero-latest a {
+.hero-latest p a {
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -380,6 +380,38 @@ h2 {
   width: 3.25rem;
   padding: 0;
   justify-content: center;
+}
+
+.play-button .icon-pause,
+.play-button[data-playing] .icon-play {
+  display: none;
+}
+
+.play-button[data-playing] .icon-pause {
+  display: block;
+}
+
+.play-button svg {
+  fill: currentColor;
+}
+
+.shuffle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.25rem;
+  border: 2px solid currentColor;
+  font-weight: 750;
+}
+
+.shuffle:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+
+/* These controls need JavaScript. */
+:root:not(.js) :is(.tins, .shuffle) {
+  display: none;
 }
 
 /* Questions */
@@ -479,7 +511,8 @@ a.question-text:hover {
   margin-bottom: 2rem;
 }
 
-.section-row a {
+.section-row a,
+.recap-link a {
   font-weight: 650;
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -544,6 +577,10 @@ a.question-text:hover {
   .chips {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+.recap-link {
+  margin-top: 1.75rem;
 }
 
 /* Hosts */
@@ -689,16 +726,6 @@ a.question-text:hover {
   }
 }
 
-.episode-body > .prose {
-  overflow-wrap: break-word;
-  --tw-prose-headings: var(--ink);
-  --tw-prose-bold: var(--ink);
-  --tw-prose-invert-headings: var(--ink);
-  --tw-prose-invert-bold: var(--ink);
-  max-width: 42rem;
-  font-size: 1.125rem;
-}
-
 .episode-body > .prose > :first-child {
   margin-top: 0;
 }
@@ -721,13 +748,7 @@ a.question-text:hover {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
-  max-width: 40rem;
-}
-
-/* A post card has a one-line link that would otherwise set its width. */
-.episode-comments > * {
-  width: 100%;
-  min-width: 0;
+  max-width: 36rem;
 }
 
 /* Footer */
@@ -791,6 +812,10 @@ a.question-text:hover {
 }
 
 /* Player */
+
+.player[hidden] {
+  display: none;
+}
 
 .player {
   position: sticky;

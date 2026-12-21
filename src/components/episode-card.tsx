@@ -1,5 +1,3 @@
-import { Link } from "waku";
-
 import { episodePath, formatMinutes } from "#utils/episodes";
 
 import { episodePaint, paintVars } from "../paints";
@@ -10,7 +8,7 @@ import { BlockText } from "./blocks";
 export function EpisodeCard({ episode }: { episode: EpisodeMetadata }) {
   return (
     <li className="chip" style={paintVars(episodePaint(episode.episodeId))}>
-      <Link to={episodePath(episode) as "/"}>
+      <a href={episodePath(episode)}>
         <span className="chip-color">
           <BlockText text={episode.episodeId} />
         </span>
@@ -19,7 +17,7 @@ export function EpisodeCard({ episode }: { episode: EpisodeMetadata }) {
           <span className="chip-title">{episode.title}</span>
           <span className="chip-length">{formatMinutes(episode.duration)}</span>
         </span>
-      </Link>
+      </a>
     </li>
   );
 }

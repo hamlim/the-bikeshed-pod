@@ -1,6 +1,5 @@
-import { Slot } from "@radix-ui/react-slot";
 import { type VariantProps, cva } from "class-variance-authority";
-import type { ComponentProps } from "react";
+import type { JSX } from "hono/jsx";
 
 import { cn } from "#utils/cn";
 
@@ -9,11 +8,11 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-green-700 text-white shadow-xs hover:bg-green-700/90",
+        default: "action-button",
         destructive:
           "bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
         outline:
-          "border border-input bg-transparent shadow-xs [&:is(:hover,:focus)]:bg-green-700 [&:is(:hover,:focus)]:text-white",
+          "outline-button border border-input bg-transparent shadow-xs [&:is(:hover,:focus)]:bg-foreground [&:is(:hover,:focus)]:text-background",
         secondary:
           "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
@@ -40,25 +39,30 @@ const buttonVariants = cva(
   },
 );
 
-function Button({
+type Variants = VariantProps<typeof buttonVariants>;
+export function Button({
   className,
   variant,
   size,
-  asChild = false,
   ...props
-}: ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
-    asChild?: boolean;
-  }) {
-  const Comp = asChild ? Slot : "button";
-
+}: JSX.IntrinsicElements["button"] & Variants) {
   return (
-    <Comp
-      data-slot="button"
+    <button
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     />
   );
 }
-
-export { Button, buttonVariants };
+export function ButtonLink({
+  className,
+  variant,
+  size,
+  ...props
+}: JSX.IntrinsicElements["a"] & Variants) {
+  return (
+    <a
+      className={cn(buttonVariants({ variant, size, className }))}
+      {...props}
+    />
+  );
+}

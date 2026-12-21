@@ -3,11 +3,16 @@
   "name": "bikeshed-pod-site-v2",
   "compatibility_date": "2024-09-23",
   "compatibility_flags": ["nodejs_als"],
-  "main": "./dist/server/serve-cloudflare.js",
+  "alias": {
+    "react": "hono/jsx",
+    "react-dom": "hono/jsx",
+    "react/jsx-runtime": "hono/jsx/jsx-runtime",
+  },
+  "main": "./src/server-entry.tsx",
   "assets": {
-    "directory": "./dist/public",
+    "directory": "./public",
     "binding": "ASSETS",
-    "html_handling": "drop-trailing-slash",
+    "html_handling": "none",
     "not_found_handling": "404-page",
   },
   "r2_buckets": [

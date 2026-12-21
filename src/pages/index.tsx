@@ -1,10 +1,8 @@
-import { Link } from "waku";
-
-import { PlayButton } from "#components/audio/player";
 import { EpisodeGrid } from "#components/episode-card";
 import { HostList } from "#components/host-list";
+import { Shuffle } from "#components/icons";
+import { PlayButton } from "#components/player";
 import { Shed } from "#components/shed";
-import { SiteMeta } from "#components/site-meta";
 import episodeMetadata from "#episode-metadata";
 import { episodePath, formatMinutes, toTrack } from "#utils/episodes";
 
@@ -40,7 +38,6 @@ function TimeBar({ seconds, label }: { seconds: number; label: string }) {
 export default function Home() {
   return (
     <main>
-      <SiteMeta />
       <Shed>
         <div className="hero-pitch">
           <p className="hero-line">
@@ -51,11 +48,17 @@ export default function Home() {
               <PlayButton track={toTrack(latestEpisode)}>
                 Play the latest episode
               </PlayButton>
+              <button
+                type="button"
+                id="shuffle"
+                className="shuffle"
+                data-paths={JSON.stringify(episodes.map(episodePath))}
+              >
+                <Shuffle /> Surprise me
+              </button>
               <p>
-                <Link to={episodePath(latestEpisode) as "/"}>
-                  {latestEpisode.title}
-                </Link>
-                , {formatMinutes(latestEpisode.duration)}
+                <a href={episodePath(latestEpisode)}>{latestEpisode.title}</a>,{" "}
+                {formatMinutes(latestEpisode.duration)}
               </p>
             </div>
           ) : null}
@@ -84,12 +87,9 @@ export default function Home() {
           {questions.map(({ episode, question }) => (
             <li key={episode.episodeId}>
               <div>
-                <Link
-                  className="question-text"
-                  to={episodePath(episode) as "/"}
-                >
+                <a className="question-text" href={episodePath(episode)}>
                   {question}
-                </Link>
+                </a>
                 <TimeBar
                   seconds={episode.duration}
                   label={formatMinutes(episode.duration)}
@@ -105,9 +105,12 @@ export default function Home() {
         <div className="wrap section">
           <div className="section-row">
             <h2>Recent episodes</h2>
-            <Link to="/episodes">See all {episodes.length} episodes</Link>
+            <a href="/episodes">See all {episodes.length} episodes</a>
           </div>
           <EpisodeGrid episodes={recentEpisodes} />
+          <p className="recap-link">
+            <a href="/2026-recap">Look back at our 2026 episodes</a>
+          </p>
         </div>
       </section>
 

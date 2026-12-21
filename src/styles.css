@@ -1,24 +1,14 @@
-@import "tailwindcss";
+@import "tailwindcss" source("./");
+@import "./components/recap/sections.css";
 @import "./site.css" layer(components);
 
-@plugin "tailwindcss-animate";
-@plugin "@tailwindcss/typography";
-
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark *));
 
 @source "../node_modules/@hamstack/bluesky-comments/dist/index.js";
 @source "../node_modules/@hamstack/bluesky-embed-rsc/dist/**/*.js";
 
-/* Shiki */
-html.dark .shiki,
-html.dark .shiki span {
-  color: var(--shiki-dark) !important;
-  background-color: var(--shiki-dark-bg) !important;
-  /* Optional, if you also want font styles */
-  font-style: var(--shiki-dark-font-style) !important;
-  font-weight: var(--shiki-dark-font-weight) !important;
-  text-decoration: var(--shiki-dark-text-decoration) !important;
-}
+@plugin "tailwindcss-animate";
+@plugin "@tailwindcss/typography";
 
 @layer utilities {
   .text-balance {
@@ -213,22 +203,22 @@ html.dark .shiki span {
   --uchu-yang: oklch(var(--uchu-yang-raw));
 
   /* shadcn colors: */
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
   --primary: var(--uchu-green-5);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: var(--uchu-green-5);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  --muted-foreground: color-mix(in srgb, var(--ink) 74%, var(--paper));
   --accent: var(--uchu-green-5);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: var(--uchu-red-5);
   --destructive-foreground: var(--uchu-red-1);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
+  --border: var(--rule);
+  --input: var(--rule);
   --ring: var(--uchu-green-5);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -249,39 +239,6 @@ html.dark .shiki span {
 
   --font-geist-sans: "Hanken Grotesk", "Helvetica", sans-serif;
   --font-geist-mono: "Helvetica", monospace;
-}
-
-.dark {
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: var(--uchu-green-3);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: var(--uchu-green-3);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: var(--uchu-green-3);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: var(--uchu-red-5);
-  --destructive-foreground: var(--uchu-red-1);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: var(--uchu-green-3);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
 }
 
 @theme inline {
@@ -354,8 +311,51 @@ mark {
   background-color: var(--uchu-yellow-4);
 }
 
+@keyframes cursor {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor {
+  animation: cursor 1s ease-in-out infinite;
+}
+
 @layer utilities {
   .prose {
     color: currentColor;
   }
+}
+
+/* Make the post link cover the card while keeping embedded links usable. */
+#discussion article {
+  position: relative;
+}
+#discussion article footer a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+#discussion article :is(a:not(footer a), video) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Outside the layers, so that it wins over the typography plugin. */
+.episode-body > .prose {
+  overflow-wrap: anywhere;
+  --tw-prose-headings: var(--ink);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-invert-headings: var(--ink);
+  --tw-prose-invert-bold: var(--ink);
+  max-width: 42rem;
+  font-size: 1.125rem;
+}
+
+.episode-body > .prose .text-link {
+  display: inline;
 }

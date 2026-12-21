@@ -35,7 +35,6 @@ let titleSlug = title.toLowerCase().replace(/ /g, "-");
 
 let folderPath = `./src/pages/episodes/${id}/${titleSlug}`;
 let mdxFilePath = `${folderPath}/episode-${id}.mdx`;
-let pageFilePath = `${folderPath}/index.tsx`;
 
 if (existsSync(folderPath)) {
   console.warn(`⚠️ Episode ${id} already exists!`);
@@ -44,10 +43,9 @@ if (existsSync(folderPath)) {
 
 await mkdir(folderPath, { recursive: true });
 
-await Promise.all([
-  writeFile(
-    mdxFilePath,
-    `---
+await writeFile(
+  mdxFilePath,
+  `---
 episodeId: "${id}"
 slug: "${titleSlug}"
 title: "${title}"
@@ -64,28 +62,7 @@ blueskyPostUri: ""
 
 Long description here...
 `,
-  ),
-  writeFile(
-    pageFilePath,
-    `import { EpisodeContainer } from "#components/episode-container";
-import Content, { frontmatter as rawMetadata } from "./episode-${id}.mdx";
-
-export default function Page() {
-  return (
-    <EpisodeContainer rawMetadata={rawMetadata}>
-      <Content />
-    </EpisodeContainer>
-  );
-}
-
-export function getConfig() {
-  return {
-    render: "dynamic",
-  };
-}
-`,
-  ),
-]);
+);
 
 await runFormat();
 

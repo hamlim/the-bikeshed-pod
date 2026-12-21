@@ -1,6 +1,6 @@
-import type { ReactNode } from "react";
+import type { JSX } from "hono/jsx";
 
-export function Anchor(props: any): ReactNode {
+export function Anchor(props: JSX.IntrinsicElements["a"] & { href: string }) {
   let { href } = props;
   let isExternal = href.startsWith("http");
   return (

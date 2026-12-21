@@ -1,5 +1,3 @@
-import type { CSSProperties } from "react";
-
 export type Paint = {
   id: string;
   name: string;
@@ -125,14 +123,14 @@ export function boardColors(paint: ShedPaint): Array<string> {
   );
 }
 
-export function paintVars(paint: Paint): CSSProperties {
+export function paintVars(paint: Paint): Record<string, string> {
   return {
     "--wall": paint.wall,
     "--sky": paint.sky,
     "--deep": paint.deep,
     "--on-wall": paint.onWall,
     "--on-sky": paint.onSky,
-  } as CSSProperties;
+  };
 }
 
 /** CSS that maps `<html data-paint="...">` to the colours of each paint. */

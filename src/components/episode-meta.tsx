@@ -1,5 +1,4 @@
 import type { Host, HydratedFrontmatter } from "../types";
-import { SiteMeta } from "./site-meta";
 
 let dateFormatter = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
@@ -14,11 +13,6 @@ export function EpisodeMeta({
 }) {
   return (
     <>
-      <SiteMeta
-        title={`Bikeshed Podcast - ${frontmatter.episodeId} ${frontmatter.title}`}
-        socialTitle={frontmatter.title}
-        description={frontmatter.shortDescription}
-      />
       <meta
         name="keywords"
         content={[

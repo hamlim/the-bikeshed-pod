@@ -1,4 +1,4 @@
-import type { SVGProps } from "react";
+type SVGProps = { className?: string };
 
 // The show's own lettering. Each glyph fills a 100 x 100 square, so that it can
 // stretch to cover a pair of boards on the shed.
@@ -45,10 +45,7 @@ export function BlockGlyph({
 }
 
 /** One line of block lettering. It is decorative: put real text next to it. */
-export function BlockText({
-  text,
-  ...props
-}: { text: string } & SVGProps<SVGSVGElement>) {
+export function BlockText({ text, ...props }: { text: string } & SVGProps) {
   let step = 110;
   return (
     <svg
@@ -72,7 +69,7 @@ export function BlockText({
 }
 
 /** The logo mark: a shed roof above two wheels. */
-export function Mark(props: SVGProps<SVGSVGElement>) {
+export function Mark(props: SVGProps) {
   return (
     <svg
       viewBox="0 0 100 90"

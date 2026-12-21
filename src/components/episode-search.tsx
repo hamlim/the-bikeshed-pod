@@ -10,7 +10,7 @@ export function EpisodeSearch({ query = "" }: { query?: string }) {
           type="search"
           name="query"
           placeholder="React, code review, slop"
-          defaultValue={query}
+          value={query}
         />
         <button type="submit">Search</button>
       </form>

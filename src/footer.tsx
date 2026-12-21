@@ -4,6 +4,9 @@ import { Bluesky } from "#components/bluesky";
 import { Discord } from "#components/discord";
 import { Rss } from "#components/rss";
 import { Spotify } from "#components/spotify";
+import { YouTube, youtubeChannelUrl } from "#components/youtube";
+
+import { hosts } from "./hosts";
 
 export function Footer() {
   return (
@@ -19,6 +22,11 @@ export function Footer() {
           <li>
             <a href="https://open.spotify.com/show/7njrdM3LvNPnqSftswTkjn?si=5cc424416eaa4b35">
               <Spotify /> Spotify
+            </a>
+          </li>
+          <li>
+            <a href={youtubeChannelUrl}>
+              <YouTube /> YouTube
             </a>
           </li>
           <li>
@@ -40,9 +48,10 @@ export function Footer() {
             .
           </p>
           <p>
-            &copy;{" "}
-            <span suppressHydrationWarning>{new Date().getFullYear()}</span> The
-            Bikeshed Podcast
+            &copy; {new Date().getFullYear()} The Bikeshed Podcast, by{" "}
+            <a href={hosts.scott?.socials.website}>Scott</a>,{" "}
+            <a href={hosts.dillon?.socials.website}>Dillon</a>, and{" "}
+            <a href={hosts.matt?.socials.website}>Matt</a>
           </p>
         </div>
         <BlockText text="BIKESHED" className="footer-word" />

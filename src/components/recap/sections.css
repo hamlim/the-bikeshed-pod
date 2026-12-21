@@ -1,0 +1,19 @@
+/* Keep fragment links and browser history usable without hydration. */
+.recap-sections > section {
+  scroll-margin-top: 5rem;
+}
+.recap-sections:has(> nav) > section {
+  display: none;
+}
+.recap-sections:not(:has(:target)) #story,
+.recap-sections > section:target,
+.recap-sections > section:has(:target) {
+  display: block;
+}
+.recap-sections:not(:has(:target)) a[href="#story"],
+.recap-sections:has(#story:target) a[href="#story"],
+.recap-sections:has(#bets:target) a[href="#bets"],
+.recap-sections:has(#list:target, #list :target) a[href="#list"] {
+  border-color: var(--bar);
+  color: var(--foreground);
+}

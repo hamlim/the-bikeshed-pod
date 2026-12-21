@@ -40,18 +40,34 @@
             <!-- Recommended Item Elements -->
             <link>https://bikeshedpod.com/episodes/40/build-a-software-factory-make-no-mistakes</link>
             <pubDate>Mon, 21 Dec 2026 12:09:12 GMT</pubDate>
-            <description><![CDATA[Scott, Dillon, and Matt ask what customers gain when a software factory ships 10,000 extra pull requests a month. They discuss which tasks to automate and how to stay familiar with the code when several agents work at once. Plus, Matt’s parents want video.]]></description>
+            <description><![CDATA[Scott, Dillon, and Matt try to decide whether software factories are good or bad, and whether 10,000 extra PRs a month does anything for customers. They also get into the choice between going broad with many agents and going deep on one problem. Plus, Scott does LeetCode the hard way, and Matt's parents want a video podcast.]]></description>
             <content:encoded><![CDATA[<h2>Summary</h2>
-<p>An engineer gets two requests from management. Run more tasks in parallel. Be ready to explain every detail of the code. Can the same person do both?</p>
-<h3>What goes into a software factory?</h3>
-<p>In a <strong>dark factory</strong>, a team puts an issue in a tracker and agents take it through review and deployment. The hosts ask how much of that process a company can buy off the shelf. Even two teams at the same company can use different tools and follow different rules.</p>
-<p>One example makes the case for a smaller system. An agent can decide whether to remove a <strong>feature flag</strong>. A script can do the cleanup.</p>
-<h3>Can you explain the change?</h3>
-<p>One agent used the TypeScript type <code>unknown</code> for a value it had just converted to a string. Another problem takes more context to spot. The team needs to deploy a back-end change a day before the front end can use it.</p>
-<p>The hosts compare two ways to use an agent. It can work through a queue of tickets, or it can help an engineer examine one decision in detail. <strong>Matt</strong> asks whether the time it takes to write code gives you a chance to find flaws in your idea.</p>
+<p>Many tech companies are building a system that takes work from issue to production with little human help. The hosts look at what that system is for, who benefits, and what engineers lose when they stop writing the code.</p>
+<h3>What is a software factory?</h3>
+<p>Dillon&#x27;s short definition is &quot;trying to automate our jobs away with the process that AI follows.&quot; The longer version is to codify the whole <strong>software development lifecycle</strong>, from planning to deployment, so an agent can run it. A <strong>dark factory</strong> goes further and needs no human at all, like a plant that runs with the lights off.</p>
+<p>Dillon sees the goal as removing assumptions, because an agent will fill any gap you leave. He doesn&#x27;t use a factory himself, but the skills and memory he has built up amount to an implicit one. Matt calls it a <strong>microfab</strong>, run out of a garage.</p>
+<h3>More PRs, same product?</h3>
+<p>Matt paraphrases a tweet from <strong>Dax</strong> of OpenCode: internal metrics like PR counts go up, but the customer experience does not noticeably improve. Scott thinks leadership sees more activity and equates it with value, which makes it harder for engineers to push back on timelines.</p>
+<h3>Build or buy?</h3>
+<p>Matt doubts that an <strong>off-the-shelf factory</strong> can fit every company, and would rather let engineers design their own. Scott agrees that systems and working styles vary too much, and calls it a square peg in a round hole.</p>
+<h3>Go broad or go deep</h3>
+<p>Matt describes a fork in the road. You can go <strong>broad</strong>, with agents working far from your view, or go <strong>deep</strong>, with AI as a pair programmer on one task. He hears requests for both from leadership and hasn&#x27;t worked out how to do both.</p>
+<p>Scott was asked about code he had written recently and couldn&#x27;t remember it. He now makes a point of reading the code before he commits it. (Matt: <em>&quot;Unc alert over here.&quot;</em>) For Dillon, juggling too many agents makes him want to give up understanding, &quot;like you&#x27;re driving a car with your eyes closed.&quot;</p>
+<h3>Keeping the friction</h3>
+<p>Dillon relies on two skills he uses to check his own knowledge:</p>
+<ul>
+<li><strong>Whiteboard defense</strong> asks him to explain his current understanding, then pries at the gaps.</li>
+<li><strong>Tutor</strong> goes deep on one concept. A tech plan comment about <code>SameSite=Lax</code> cookies sent him there, and he came out &quot;actually having learned something for once while using AI.&quot;</li>
+</ul>
+<p>Matt connects this to the idea that <strong>writing is thinking</strong>: the friction of writing code helps you pressure test your approach. Dillon adds that speaking helps too, and rehearses his tech plan reviews out loud.</p>
+<h3>So, good or bad?</h3>
+<p>Matt leans towards bad for dark factories, but sees value in a factory as a tool that a human wields. Dillon has seen one deployed for <strong>feature flag</strong> and experiment cleanup, work that scripts could probably have done. Matt&#x27;s middle ground is an agent that makes the judgment call and a script that does the heavy work.</p>
 <h3>Standup / Life Updates</h3>
-<p><strong>Dillon</strong> uses a whiteboard exercise that starts with his own explanation. The agent asks questions until he can fill in the gaps. A question about <code>SameSite=Lax</code> on a cookie led to a separate tutoring session.</p>
-<p><strong>Scott</strong> tries the daily LeetCode problem without an agent. <strong>Matt’s</strong> parents found out the show was on YouTube and wanted to see the hosts. So far, they can only hear them.</p>]]></content:encoded>
+<ul>
+<li><strong>Scott</strong> is doing the daily <strong>LeetCode</strong> without asking an agent. His review: &quot;It&#x27;s fucking hard.&quot;</li>
+<li><strong>Matt&#x27;s</strong> parents went looking for the show on YouTube and hoped to see the hosts. It&#x27;s still audio only, so tell the hosts if you want video too.</li>
+<li>A <strong>predictions episode</strong> is coming soon, planned for release before 2027.</li>
+</ul>]]></content:encoded>
             <itunes:duration>2081</itunes:duration>
             <podcast:transcript url="https://assets.bikeshedpod.com/episodes/40/captions.vtt" type="text/vtt"/>
             <itunes:explicit>true</itunes:explicit>

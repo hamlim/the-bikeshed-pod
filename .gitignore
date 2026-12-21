@@ -231,3 +231,6 @@ public/*.mp3
 
 # Local episode media, transcripts, and speaker review clips
 /.episode-assets/
+
+/public/styles.css
+/src/episode-content.json

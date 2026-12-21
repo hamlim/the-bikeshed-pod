@@ -131,8 +131,7 @@ Fill `src/pages/episodes/<number>/<slug>/episode-<number>.mdx`:
 
 Keep `blueskyPostUri` empty unless the user supplies an existing post URI. Replace
 the placeholder body with the detailed summary, without its outer code fence.
-Escape YAML strings correctly. Check `episodeId`, `slug`, and the generated
-`index.tsx` import. Keep the tweet in the local assets file; do not invent a new
+Escape YAML strings correctly. Check `episodeId`, `slug`, and the episode URL after the build. Keep the tweet in the local assets file; do not invent a new
 frontmatter field for it.
 
 Run `bun run prebuild` to update `src/episode-metadata.json`,

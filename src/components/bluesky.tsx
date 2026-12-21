@@ -1,7 +1,5 @@
-import type { SVGProps } from "react";
-
 interface LogoIconProps {
-  attributes?: SVGProps<SVGSVGElement>;
+  attributes?: Record<string, string | number>;
   className?: string;
 }
 

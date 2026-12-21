@@ -1,8 +1,6 @@
-import { Link } from "waku";
-
 import { Heading } from "#components/heading";
 import { Card, CardContent } from "#components/ui/card";
-import { Button } from "#ui/button";
+import { ButtonLink } from "#ui/button";
 
 import type { EpisodeMetadata } from "../types";
 
@@ -17,17 +15,13 @@ export function EpisodeCard({ episode }: { episode: EpisodeMetadata }) {
           <div className="grow">
             <p className="mb-4">{episode.shortDescription}</p>
             <div className="flex gap-2 justify-end">
-              <Button asChild variant="outline" size="sm">
-                <Link
-                  to={
-                    `/episodes/${episode.episodeId.toLowerCase()}/${episode.slug}` as Parameters<
-                      typeof Link
-                    >[0]["to"]
-                  }
-                >
-                  View Details
-                </Link>
-              </Button>
+              <ButtonLink
+                variant="outline"
+                size="sm"
+                href={`/episodes/${episode.episodeId.toLowerCase()}/${episode.slug}`}
+              >
+                View Details
+              </ButtonLink>
             </div>
           </div>
         </div>

@@ -18,7 +18,8 @@
     "public/rss.xml",
     "src/episode-metadata.json",
     "src/rss-feed-data.json",
-    "src/pages.gen.ts",
+    "src/episode-content.json",
+    "public/styles.css",
     "worker-configuration.d.ts"
   ]
 }

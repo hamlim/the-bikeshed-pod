@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "resolveJsonModule": true,
     "strict": true,
     "target": "esnext",
     "downlevelIteration": true,
@@ -9,7 +10,8 @@
     "skipLibCheck": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
-    "types": ["react/experimental", "./worker-configuration.d.ts"],
+    "types": ["./worker-configuration.d.ts"],
+    "jsxImportSource": "hono/jsx",
     "jsx": "react-jsx",
     "paths": {
       "#/*": ["./src/*"],

@@ -1,6 +1,5 @@
-import { Slot } from "@radix-ui/react-slot";
 import { type VariantProps, cva } from "class-variance-authority";
-import type { ComponentProps } from "react";
+import type { JSX } from "hono/jsx";
 
 import { cn } from "#utils/cn";
 
@@ -40,25 +39,30 @@ const buttonVariants = cva(
   },
 );
 
-function Button({
+type Variants = VariantProps<typeof buttonVariants>;
+export function Button({
   className,
   variant,
   size,
-  asChild = false,
   ...props
-}: ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
-    asChild?: boolean;
-  }) {
-  const Comp = asChild ? Slot : "button";
-
+}: JSX.IntrinsicElements["button"] & Variants) {
   return (
-    <Comp
-      data-slot="button"
+    <button
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     />
   );
 }
-
-export { Button, buttonVariants };
+export function ButtonLink({
+  className,
+  variant,
+  size,
+  ...props
+}: JSX.IntrinsicElements["a"] & Variants) {
+  return (
+    <a
+      className={cn(buttonVariants({ variant, size, className }))}
+      {...props}
+    />
+  );
+}

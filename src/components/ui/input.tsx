@@ -1,8 +1,8 @@
-import type * as React from "react";
+import type { JSX } from "hono/jsx";
 
 import { cn } from "#utils/cn";
 
-function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+function Input({ className, type, ...props }: JSX.IntrinsicElements["input"]) {
   return (
     <input
       type={type}

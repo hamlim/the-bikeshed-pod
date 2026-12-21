@@ -1,3 +1,5 @@
+import { useState } from "hono/jsx";
+
 import { ChevronLeft, ChevronRight } from "#components/icons";
 import { ButtonLink } from "#ui/button";
 import { Card } from "#ui/card";
@@ -9,14 +11,29 @@ export function MentionsChart({
   episode,
 }: {
   episode: string;
-  episodes: typeof shows;
+  episodes: Pick<
+    (typeof shows)[number],
+    "number" | "title" | "count" | "note"
+  >[];
 }) {
   const peak = Math.max(...episodes.map((e) => e.count));
   const requested = episodes.findIndex((e) => String(e.number) === episode);
-  const index =
-    requested < 0 ? episodes.findIndex((e) => e.count === peak) : requested;
-  const link = (i: number) =>
-    episodes[i] ? `?episode=${episodes[i].number}#mentions` : undefined;
+  const [index, select] = useState(
+    requested < 0 ? episodes.findIndex((e) => e.count === peak) : requested,
+  );
+  function link(i: number) {
+    const target = episodes[i];
+    if (!target) return {};
+    return {
+      href: `?episode=${target.number}#mentions`,
+      onClick(event: MouseEvent) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+          return;
+        event.preventDefault();
+        select(i);
+      },
+    };
+  }
   const selected = episodes[index];
   if (!selected) return null;
   return (
@@ -32,10 +49,9 @@ export function MentionsChart({
         {episodes.map((e, i) => (
           <a
             key={e.number}
-
             aria-label={`Episode ${e.number}, ${e.title}, ${e.count} mentions`}
             aria-current={e === selected ? "true" : undefined}
-            href={link(i)}
+            {...link(i)}
             className="group flex flex-1 items-end px-px sm:px-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-green-600"
           >
             <span
@@ -55,7 +71,7 @@ export function MentionsChart({
           variant="outline"
           aria-label="Previous episode"
           aria-disabled={index === 0}
-          href={link(index - 1)}
+          {...link(index - 1)}
         >
           <ChevronLeft />
         </ButtonLink>
@@ -65,7 +81,7 @@ export function MentionsChart({
           variant="outline"
           aria-label="Next episode"
           aria-disabled={index === episodes.length - 1}
-          href={link(index + 1)}
+          {...link(index + 1)}
         >
           <ChevronRight />
         </ButtonLink>

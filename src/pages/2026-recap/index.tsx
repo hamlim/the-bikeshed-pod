@@ -68,7 +68,20 @@ export default function Recap({ episode }: { episode: string }) {
             went from about <Anchor href="#ep26">20 open pull requests</Anchor>{" "}
             to <Anchor href="#ep28">50</Anchor> in two episodes.
           </p>
-          <MentionsChart episode={episode} episodes={shows} />
+          <div
+            id="mentions-chart"
+            data-episodes={JSON.stringify(
+              shows.map(({ number, title, count, note }) => ({
+                number,
+                title,
+                count,
+                note,
+              })),
+            )}
+          >
+            <MentionsChart episode={episode} episodes={shows} />
+          </div>
+          <script type="module" src="/recap.js"></script>
           <Stories />
         </section>
         <section id="bets">

@@ -20,6 +20,7 @@
     "src/rss-feed-data.json",
     "src/episode-content.json",
     "public/styles.css",
+    "public/recap.js",
     "worker-configuration.d.ts"
   ]
 }

@@ -15,16 +15,17 @@
   },
   "scripts": {
     "cf:typegen": "wrangler types",
-    "dev": "bun run prebuild && bun run css && concurrently \"wrangler dev\" \"bun ./scripts/prebuild.tsx --watch\" \"bun run css --watch\"",
+    "dev": "bun run prebuild && bun run css && bun run chart && concurrently \"wrangler dev\" \"bun ./scripts/prebuild.tsx --watch\" \"bun run css --watch\" \"bun run chart --watch\"",
     "new": "bun ./scripts/new-episode.ts",
     "prebuild": "bun ./scripts/prebuild.tsx",
-    "build": "bun run css && wrangler deploy --dry-run --outdir dist/worker",
+    "build": "bun run css && bun run chart && wrangler deploy --dry-run --outdir dist/worker",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
     "start": "wrangler dev",
     "predeploy": "bun run build",
     "deploy": "wrangler deploy",
-    "css": "tailwindcss -i src/styles.css -o public/styles.css --minify"
+    "css": "tailwindcss -i src/styles.css -o public/styles.css --minify",
+    "chart": "bun build src/components/recap/client.tsx --minify --outfile public/recap.js"
   },
   "dependencies": {
     "@orama/orama": "3.1.18",

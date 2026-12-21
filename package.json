@@ -25,7 +25,7 @@
     "predeploy": "bun run build",
     "deploy": "wrangler deploy",
     "css": "tailwindcss -i src/styles.css -o public/styles.css --minify",
-    "clients": "bun build src/components/recap/recap.tsx src/components/discussion.tsx --minify --outdir public --entry-naming=\"[name].[ext]\""
+    "clients": "esbuild src/components/recap/recap.tsx src/components/discussion.tsx --bundle --minify --format=esm --outdir=public --alias:react=hono/jsx/dom --alias:react-dom=hono/jsx/dom --entry-names=\"[name]\""
   },
   "dependencies": {
     "@orama/orama": "3.1.18",
@@ -36,8 +36,15 @@
     "tailwind-merge": "3.7.0"
   },
   "devDependencies": {
+    "@atcute/bluesky": "3.1.2",
+    "@atcute/bluesky-richtext-segmenter": "2.0.3",
+    "@atcute/client": "4.0.3",
+    "@atcute/lexicons": "1.0.4",
+    "@hamstack/bluesky-comments": "0.1.1",
+    "@hamstack/bluesky-embed-rsc": "1.0.2",
     "@mdx-js/mdx": "3.1.1",
     "@parcel/watcher": "2.6.0",
+    "@radix-ui/react-aspect-ratio": "1.1.15",
     "@shikijs/rehype": "2.4.2",
     "@tailwindcss/cli": "4.3.3",
     "@tailwindcss/typography": "0.5.20",
@@ -45,11 +52,14 @@
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "concurrently": "9.1.2",
+    "esbuild": "0.28.1",
     "estree-util-visit": "2.0.0",
     "fast-glob": "3.3.3",
     "gray-matter": "4.0.3",
     "hast-util-to-jsx-runtime": "2.3.6",
+    "hls.js": "1.7.3",
     "html-url-attributes": "3.0.1",
+    "lucide-react": "0.461.0",
     "mdxlite": "1.0.2",
     "oxfmt": "^0.72.0",
     "postcss": "8.5.29",

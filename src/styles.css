@@ -1,6 +1,9 @@
 @import "tailwindcss" source("./");
 @import "./components/recap/sections.css";
 
+@source "../node_modules/@hamstack/bluesky-comments/dist/index.js";
+@source "../node_modules/@hamstack/bluesky-embed-rsc/dist/**/*.js";
+
 @plugin "tailwindcss-animate";
 @plugin "@tailwindcss/typography";
 

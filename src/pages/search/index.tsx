@@ -1,12 +1,9 @@
 import { create, insert, search } from "@orama/orama";
 import type { Orama, Results as OramaResults } from "@orama/orama";
 
-import { EpisodeCard } from "#components/episode-card.js";
-import { Heading } from "#components/heading";
-import { Search } from "#components/icons";
-import { Input } from "#components/ui/input";
+import { EpisodeGrid } from "#components/episode-card";
+import { EpisodeSearch } from "#components/episode-search";
 import episodeMetadata from "#episode-metadata";
-import { Button } from "#ui/button";
 
 import type { EpisodeMetadata, SearchEpisodeMetadata } from "../../types";
 
@@ -76,47 +73,19 @@ export default function SearchPage({ query }: { query: string }) {
     });
   }
   return (
-    <main className="container mx-auto max-w-[90vw] md:max-w-4xl py-12 grow">
-      <Heading level={2}>Search</Heading>
-      <search>
-        <form className="flex gap-4 my-8" action="/search">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-3 h-4 w-4 text-stone-500" />
-            <label>
-              <span className="sr-only">
-                Search episodes by title, description, or keywords
-              </span>
-              <Input
-                name="query"
-                placeholder="Search episodes..."
-                className="pl-10"
-                value={query}
-              />
-            </label>
-          </div>
-          <Button type="submit">Search</Button>
-        </form>
-      </search>
-
-      <div className="grid gap-6">
-        {query ? (
-          <>
-            {results.length > 0 ? (
-              results.map((episode) => (
-                <EpisodeCard key={episode.episodeId} episode={episode} />
-              ))
-            ) : (
-              <div className="text-center text-stone-500">
-                No results found for "{query}"
-              </div>
-            )}
-          </>
-        ) : (
-          <div className="text-center text-stone-500">
-            Search for episodes by title, description, or keywords
-          </div>
-        )}
+    <main className="wrap section page">
+      <div className="page-head">
+        <h1>Search episodes</h1>
+        <EpisodeSearch query={query} />
       </div>
+      {results.length > 0 ? <EpisodeGrid episodes={results} /> : null}
+      {query && results.length === 0 ? (
+        <p>
+          No episodes match "{query}". Try a broader word, or{" "}
+          <a href="/episodes">look through all episodes</a>.
+        </p>
+      ) : null}
+      {query ? null : <p>Search by title, description, or keyword.</p>}
     </main>
   );
 }

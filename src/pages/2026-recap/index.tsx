@@ -13,26 +13,23 @@ const stats = [
   [shows.reduce((sum, e) => sum + e.count, 0), "mentions of “AI”"],
 ];
 const heading = "text-3xl sm:text-4xl font-bold tracking-tight mb-3";
-const link =
-  "text-green-700 dark:text-green-400 hover:underline underline-offset-4";
+const link = "hover:underline underline-offset-4";
 export default function Recap({ episode }: { episode: string }) {
   return (
     <main className="mx-auto w-full max-w-4xl px-4 pt-3 pb-14">
-      <header className="relative isolate overflow-hidden rounded-xl bg-stone-900 text-white p-5 sm:p-10">
+      <header className="relative isolate overflow-hidden bg-[var(--wall)] text-[var(--on-wall)] p-5 sm:p-10">
         <RecordArt />
         <div className="relative">
-          <p className="font-mono uppercase tracking-widest text-[10px] sm:text-xs text-lime-300 font-bold">
-            Scott / Dillon / Matt
-          </p>
+          <p className="font-bold">Scott, Dillon, and Matt</p>
           <h1 className="text-[clamp(3.5rem,12vw,7rem)] leading-[.9] tracking-[-.065em] font-black mt-4 mb-8">
             2026
             <br />
-            <span className="text-lime-300">on air.</span>
+            <span className="text-[var(--sky)]">on air.</span>
           </h1>
           <dl className="flex gap-6 sm:gap-10 max-sm:mt-12 w-fit max-sm:py-2">
             {stats.map(([value, name]) => (
               <div key={name} className="flex flex-col-reverse">
-                <dt className="text-xs sm:text-sm text-stone-300">{name}</dt>
+                <dt className="text-sm">{name}</dt>
                 <dd className="text-xl sm:text-3xl font-bold tracking-tight">
                   {value}
                 </dd>

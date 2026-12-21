@@ -1,88 +1,106 @@
-import { EpisodeCard, episodePath } from "#components/episode-card";
-import { ArrowRight, Shuffle } from "#components/icons";
-import { Sleeve } from "#components/sleeve";
-import episodes from "#episode-metadata";
+import { EpisodeGrid } from "#components/episode-card";
+import { HostList } from "#components/host-list";
+import { Shuffle } from "#components/icons";
+import { PlayButton } from "#components/player";
+import { Shed } from "#components/shed";
+import episodeMetadata from "#episode-metadata";
+import { episodePath, formatMinutes, toTrack } from "#utils/episodes";
+
+import type { EpisodeMetadata } from "../types";
+
+let episodes = episodeMetadata as Array<EpisodeMetadata>;
+let latestEpisode = episodes[0];
+let recentEpisodes = episodes.slice(0, 10);
+
+// Older episodes that work well as a first listen, each as a single question.
+let questions = [
+  { episodeId: "27", question: "Should you stop using plan mode?" },
+  { episodeId: "11", question: "Are five-minute deploys worth it?" },
+  { episodeId: "15", question: "Build your internal tools, or buy them?" },
+  { episodeId: "5", question: "Are tests worth the effort?" },
+  { episodeId: "9", question: "Are React Server Components risky?" },
+].flatMap(({ episodeId, question }) => {
+  let episode = episodes.find((item) => item.episodeId === episodeId);
+  return episode ? [{ episode, question }] : [];
+});
+
+let longest = Math.max(...questions.map(({ episode }) => episode.duration));
+
+function TimeBar({ seconds, label }: { seconds: number; label: string }) {
+  return (
+    <span className="time-bar">
+      <span style={{ width: `${(seconds / longest) * 100}%` }} />
+      <span>{label}</span>
+    </span>
+  );
+}
 
 export default function Home() {
-  const latest = episodes[0];
   return (
-    <main className="home">
-      <section className="hero wrap">
-        <div className="intro">
-          {latest && (
-            <div className="release">
-              <div className="catalog">
-                Latest episode　/　{latest.episodeId}　·　
-                {Math.round(latest.duration / 60)} min
-              </div>
-              <h1>
-                <a href={episodePath(latest)}>{latest.title}</a>
-              </h1>
+    <main>
+      <Shed>
+        <div className="hero-pitch">
+          <p className="hero-line">
+            Three engineers argue about the small stuff in software.
+          </p>
+          {latestEpisode ? (
+            <div className="hero-latest">
+              <PlayButton track={toTrack(latestEpisode)}>
+                Play the latest episode
+              </PlayButton>
+              <button
+                type="button"
+                id="shuffle"
+                className="shuffle"
+                data-paths={JSON.stringify(episodes.map(episodePath))}
+              >
+                <Shuffle /> Surprise me
+              </button>
               <p>
-                {latest.shortDescription.match(/^.*?[.!?](?= |$)/)?.[0] ??
-                  latest.shortDescription}
+                <a href={episodePath(latestEpisode)}>{latestEpisode.title}</a>,{" "}
+                {formatMinutes(latestEpisode.duration)}
               </p>
             </div>
-          )}
-          <div className="actions">
-            {latest && (
-              <a
-                className="play"
-                href={episodePath(latest)}
-                data-audio={latest.audioURL}
-              >
-                <span aria-hidden="true">▶</span> Play latest
-              </a>
-            )}
-            <button
-              hidden
-              id="shuffle"
-              data-paths={JSON.stringify(episodes.map(episodePath))}
-            >
-              <Shuffle /> Surprise me
-            </button>
-          </div>
+          ) : null}
         </div>
-        {latest && (
-          <div className="turntable">
-            <div className="disc" aria-hidden="true" />
-            <details>
-              <summary>
-                <Sleeve id={latest.episodeId} />
-                <span className="flip">
-                  <span className="front-label">↻ Flip sleeve</span>
-                  <span className="back-label">↻ Flip back</span>
-                </span>
-              </summary>
-              <div
-                className="liner"
-                tabindex={0}
-                role="region"
-                aria-label="Liner notes"
-              >
-                <strong>Side B　/　Liner notes</strong>
-                <p>{latest.shortDescription}</p>
-                <a href={episodePath(latest)}>Full episode notes ↗</a>
+      </Shed>
+
+      <section className="wrap section">
+        <h2>Small questions, and how long we spent on them</h2>
+        <ul className="questions">
+          {questions.map(({ episode, question }) => (
+            <li key={episode.episodeId}>
+              <div>
+                <a className="question-text" href={episodePath(episode)}>
+                  {question}
+                </a>
+                <TimeBar
+                  seconds={episode.duration}
+                  label={formatMinutes(episode.duration)}
+                />
               </div>
-            </details>
-          </div>
-        )}
-      </section>
-      <section className="shelf">
-        <div className="wrap">
-          <div className="shelf-head">
-            <h2>Previous releases</h2>
-            <a href="/episodes">
-              All episodes <ArrowRight />
-            </a>
-          </div>
-          {episodes.slice(1, 4).map((episode) => (
-            <EpisodeCard episode={episode} />
+              <PlayButton track={toTrack(episode)} />
+            </li>
           ))}
-          <a className="recap-link" href="/2026-recap">
-            2026 Recap <ArrowRight />
-          </a>
+        </ul>
+      </section>
+
+      <section className="chip-section">
+        <div className="wrap section">
+          <div className="section-row">
+            <h2>Recent episodes</h2>
+            <a href="/episodes">See all {episodes.length} episodes</a>
+          </div>
+          <EpisodeGrid episodes={recentEpisodes} />
+          <p className="recap-link">
+            <a href="/2026-recap">Look back at our 2026 episodes</a>
+          </p>
         </div>
+      </section>
+
+      <section className="wrap section">
+        <h2>The hosts</h2>
+        <HostList />
       </section>
     </main>
   );

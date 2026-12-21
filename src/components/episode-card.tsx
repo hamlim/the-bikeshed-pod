@@ -1,31 +1,37 @@
-import type { EpisodeMetadata } from "../types";
-import { ArrowRight } from "./icons";
-import { Sleeve } from "./sleeve";
+import { episodePath, formatMinutes } from "#utils/episodes";
 
-export function episodePath(episode: EpisodeMetadata) {
-  return `/episodes/${episode.episodeId.toLowerCase()}/${episode.slug}`;
-}
+import { episodePaint, paintVars } from "../paints";
+import type { EpisodeMetadata } from "../types";
+import { BlockText } from "./blocks";
+
+/** An episode as a paint chip from a hardware store. */
 export function EpisodeCard({ episode }: { episode: EpisodeMetadata }) {
   return (
-    <section className="track">
-      <Sleeve id={episode.episodeId} />
-      <div className="track-copy">
-        <div className="stamp">
-          EP {episode.episodeId} ·{" "}
-          {new Date(episode.publishTime).toLocaleDateString("en-US", {
-            timeZone: "America/New_York",
-            month: "short",
-            day: "numeric",
-            year: "numeric",
-          })}{" "}
-          · {Math.round(episode.duration / 60)} min
-        </div>
-        <h3>
-          <a href={episodePath(episode)}>{episode.title}</a>
-        </h3>
-        <p>{episode.shortDescription}</p>
-      </div>
-      <ArrowRight />
-    </section>
+    <li className="chip" style={paintVars(episodePaint(episode.episodeId))}>
+      <a href={episodePath(episode)}>
+        <span className="chip-color">
+          <BlockText text={episode.episodeId} />
+        </span>
+        <span className="chip-label">
+          <span className="sr-only">Episode {episode.episodeId}: </span>
+          <span className="chip-title">{episode.title}</span>
+          <span className="chip-length">{formatMinutes(episode.duration)}</span>
+        </span>
+      </a>
+    </li>
+  );
+}
+
+export function EpisodeGrid({
+  episodes,
+}: {
+  episodes: Array<EpisodeMetadata>;
+}) {
+  return (
+    <ul className="chips">
+      {episodes.map((episode) => (
+        <EpisodeCard key={episode.episodeId} episode={episode} />
+      ))}
+    </ul>
   );
 }

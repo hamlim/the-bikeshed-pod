@@ -1,6 +1,6 @@
 @import "tailwindcss" source("./");
 @import "./components/recap/sections.css";
-@import "./vinyl.css";
+@import "./site.css" layer(components);
 
 @custom-variant dark (&:where(.dark *));
 
@@ -203,22 +203,22 @@
   --uchu-yang: oklch(var(--uchu-yang-raw));
 
   /* shadcn colors: */
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
   --primary: var(--uchu-green-5);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: var(--uchu-green-5);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  --muted-foreground: color-mix(in srgb, var(--ink) 74%, var(--paper));
   --accent: var(--uchu-green-5);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: var(--uchu-red-5);
   --destructive-foreground: var(--uchu-red-1);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
+  --border: var(--rule);
+  --input: var(--rule);
   --ring: var(--uchu-green-5);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -234,10 +234,10 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.87 0 0);
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: var(--paper);
+  --foreground: var(--ink);
 
-  --font-geist-sans: "Helvetica", sans-serif;
+  --font-geist-sans: "Hanken Grotesk", "Helvetica", sans-serif;
   --font-geist-mono: "Helvetica", monospace;
 }
 
@@ -293,19 +293,18 @@
 
 /* Custom fonts */
 @font-face {
-  font-family: "GeistSans";
-  src: url("/geist-regular.woff2") format("woff2");
+  font-family: "Anybody";
+  src: url("/anybody-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
   font-display: swap;
-  font-weight: normal;
-  font-style: normal;
 }
 
 @font-face {
-  font-family: "GeistMono";
-  src: url("/geistmono-regular.woff2") format("woff2");
+  font-family: "Hanken Grotesk";
+  src: url("/hanken-grotesk-variable.woff2") format("woff2");
+  font-weight: 100 900;
   font-display: swap;
-  font-weight: normal;
-  font-style: normal;
 }
 
 mark {
@@ -344,4 +343,19 @@ mark {
 #discussion article :is(a:not(footer a), video) {
   position: relative;
   z-index: 1;
+}
+
+/* Outside the layers, so that it wins over the typography plugin. */
+.episode-body > .prose {
+  overflow-wrap: anywhere;
+  --tw-prose-headings: var(--ink);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-invert-headings: var(--ink);
+  --tw-prose-invert-bold: var(--ink);
+  max-width: 42rem;
+  font-size: 1.125rem;
+}
+
+.episode-body > .prose .text-link {
+  display: inline;
 }

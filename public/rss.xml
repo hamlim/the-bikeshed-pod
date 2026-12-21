@@ -28,7 +28,7 @@
         <copyright>© 2026 The Bikeshed Pod</copyright>
         <itunes:type>episodic</itunes:type>
 
-
+        
           <item>
             <!-- Required Item Elements -->
             <title>Build a Software Factory, Make No Mistakes</title>
@@ -72,7 +72,7 @@
             <podcast:transcript url="https://assets.bikeshedpod.com/episodes/40/captions.vtt" type="text/vtt"/>
             <itunes:explicit>true</itunes:explicit>
           </item>
-
+        
 
           <item>
             <!-- Required Item Elements -->
@@ -104,7 +104,7 @@
             <podcast:transcript url="https://assets.bikeshedpod.com/episodes/39/captions.vtt" type="text/vtt"/>
             <itunes:explicit>true</itunes:explicit>
           </item>
-
+        
 
           <item>
             <!-- Required Item Elements -->
@@ -137,7 +137,7 @@
             <podcast:transcript url="https://assets.bikeshedpod.com/episodes/38/captions.vtt" type="text/vtt"/>
             <itunes:explicit>true</itunes:explicit>
           </item>
-
+        
 
           <item>
             <!-- Required Item Elements -->
@@ -170,7 +170,7 @@
             <podcast:transcript url="https://assets.bikeshedpod.com/episodes/37/captions.vtt" type="text/vtt"/>
             <itunes:explicit>true</itunes:explicit>
           </item>
-
+        
 
           <item>
             <!-- Required Item Elements -->
@@ -212,7 +212,7 @@
             <podcast:transcript url="https://assets.bikeshedpod.com/episodes/36/captions.vtt" type="text/vtt"/>
             <itunes:explicit>true</itunes:explicit>
           </item>
-
+        
 
           <item>
             <!-- Required Item Elements -->

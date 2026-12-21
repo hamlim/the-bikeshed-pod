@@ -68,6 +68,7 @@ import type { getConfig as File_SearchIndex_getConfig } from './pages/search/ind
 
 // prettier-ignore
 type Page =
+| { path: '/2026-recap'; render: 'dynamic' }
 | { path: '/_root'; render: 'dynamic' }
 | { path: '/about'; render: 'dynamic' }
 | ({ path: '/episodes/1/vibe-coding-when-the-vibes-are-off' } & GetConfigResponse<typeof File_Episodes1VibeCodingWhenTheVibesAreOffIndex_getConfig>)

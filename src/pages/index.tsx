@@ -1,4 +1,4 @@
-import { Mic2, PlayCircle, Rss } from "lucide-react";
+import { Disc3, Mic2, PlayCircle, Rss } from "lucide-react";
 import { Link } from "waku";
 
 import { Anchor } from "#components/anchor";
@@ -77,13 +77,24 @@ export default function Home() {
                 tools, and tech decisions.
               </p>
               {latestEpisode ? (
-                <div className="flex gap-4 justify-center pt-8">
+                <div className="flex flex-wrap gap-3 justify-center pt-8">
                   <Button asChild size="lg" className="gap-2">
                     <Link
                       to={`/episodes/${latestEpisode.episodeId.toLowerCase()}/${latestEpisode.slug}`}
                     >
                       <PlayCircle className="w-5 h-5" />
                       Latest Episode
+                    </Link>
+                  </Button>
+                  <Button
+                    asChild
+                    size="lg"
+                    variant="outline"
+                    className="border-stone-500 text-white hover:border-green-700"
+                  >
+                    <Link to="/2026-recap">
+                      <Disc3 aria-hidden="true" />
+                      2026 Recap
                     </Link>
                   </Button>
                 </div>

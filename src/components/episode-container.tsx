@@ -117,14 +117,20 @@ export function EpisodeContainer({
       </section>
       {discussion && (
         <section
-          className="mt-8 border-t pt-8 space-y-4"
+          className="mt-8 border-t pt-10 space-y-4"
           aria-labelledby="discussion-title"
         >
-          <Heading level={2}>
-            <span id="discussion-title">Discussion on Bluesky</span>
+          <Heading level={3}>
+            <span id="discussion-title">Bluesky Post and Comments:</span>
           </Heading>
-          <div id="discussion" data-post={discussion} aria-live="polite" />
-          <Anchor href={discussion}>View the thread on Bluesky</Anchor>
+          <div
+            id="discussion"
+            data-post={discussion}
+            aria-live="polite"
+            className="mx-auto max-w-xl space-y-4 wrap-anywhere"
+          >
+            <Anchor href={discussion}>View the thread on Bluesky</Anchor>
+          </div>
           <script type="module" src="/discussion.js"></script>
         </section>
       )}

@@ -1,31 +1,31 @@
-import { Heading } from "#components/heading";
-import { Card, CardContent } from "#components/ui/card";
-import { ButtonLink } from "#ui/button";
-
 import type { EpisodeMetadata } from "../types";
+import { ArrowRight } from "./icons";
+import { Sleeve } from "./sleeve";
 
+export function episodePath(episode: EpisodeMetadata) {
+  return `/episodes/${episode.episodeId.toLowerCase()}/${episode.slug}`;
+}
 export function EpisodeCard({ episode }: { episode: EpisodeMetadata }) {
   return (
-    <Card>
-      <CardContent className="p-6">
-        <Heading level={4}>
-          {episode.episodeId} - {episode.title}
-        </Heading>
-        <div className="flex justify-between items-start pt-4">
-          <div className="grow">
-            <p className="mb-4">{episode.shortDescription}</p>
-            <div className="flex gap-2 justify-end">
-              <ButtonLink
-                variant="outline"
-                size="sm"
-                href={`/episodes/${episode.episodeId.toLowerCase()}/${episode.slug}`}
-              >
-                View Details
-              </ButtonLink>
-            </div>
-          </div>
+    <section className="track">
+      <Sleeve id={episode.episodeId} />
+      <div className="track-copy">
+        <div className="stamp">
+          EP {episode.episodeId} ·{" "}
+          {new Date(episode.publishTime).toLocaleDateString("en-US", {
+            timeZone: "America/New_York",
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+          })}{" "}
+          · {Math.round(episode.duration / 60)} min
         </div>
-      </CardContent>
-    </Card>
+        <h3>
+          <a href={episodePath(episode)}>{episode.title}</a>
+        </h3>
+        <p>{episode.shortDescription}</p>
+      </div>
+      <ArrowRight />
+    </section>
   );
 }

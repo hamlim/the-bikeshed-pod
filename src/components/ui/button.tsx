@@ -8,11 +8,11 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-green-700 text-white shadow-xs hover:bg-green-700/90",
+        default: "action-button",
         destructive:
           "bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
         outline:
-          "border border-input bg-transparent shadow-xs [&:is(:hover,:focus)]:bg-green-700 [&:is(:hover,:focus)]:text-white",
+          "outline-button border border-input bg-transparent shadow-xs [&:is(:hover,:focus)]:bg-green-700 [&:is(:hover,:focus)]:text-white",
         secondary:
           "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",

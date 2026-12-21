@@ -1,0 +1,36 @@
+diff --git a/dist/index.js b/dist/index.js
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -7,6 +7,13 @@
+ import { AspectRatio } from "./aspect-ratio.js";
+ import { cn } from "./cn.js";
+-import { EmbeddedAnchor, LinkWrapper } from "./link-wrapper.js";
+-import { Video } from "./video.js";
++function EmbeddedAnchor({ href, ...props }) {
++	return _jsx("a", { ...props, href: /^https?:\/\//i.test(href) ? href : undefined, target: "_blank", rel: "noopener noreferrer" });
++}
++function Video({ playlist, width, height }) {
++	return _jsxs(Fragment, { children: [
++		_jsx("video", { controls: true, width, height, "data-playlist": playlist }),
++		_jsx("script", { type: "module", src: "/video.js" })
++	] });
++}
+ import "@atcute/bluesky";
+ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+@@ -266,7 +273,5 @@
+ 		}
+ 	}
+-	return _jsxs(LinkWrapper, {
+-		element: "article",
+-		href: src,
++	return _jsxs("article", {
+ 		className: cn(config.rootClassName, "border rounded-lg p-4 max-w-xl md:min-w-xl mx-auto bg-gray-50 hover:bg-gray-100 dark:bg-gray-900 dark:hover:bg-gray-800 transition-colors cursor-pointer"),
+ 		children: [
+@@ -300,5 +305,6 @@
+ 						suppressHydrationWarning: true,
+ 						children: [formatDistanceToNow(postRecord.createdAt), " ago"]
+-					}), _jsx("span", {
++					}), _jsx(EmbeddedAnchor, {
++						href: src,
+ 						className: "hover:underline",
+ 						children: "View on bsky.app"

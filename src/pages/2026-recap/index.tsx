@@ -1,13 +1,10 @@
-import { ArrowUpRight, PlayCircle } from "lucide-react";
-
 import { Anchor } from "#components/anchor";
+import { ArrowUpRight, PlayCircle } from "#components/icons";
 import { MentionsChart } from "#components/recap/chart";
 import { shows, predictions } from "#components/recap/data";
 import { RecordArt } from "#components/recap/record";
 import { Stories } from "#components/recap/story";
-import { Button } from "#ui/button";
-
-import "#components/recap/sections.css";
+import { ButtonLink } from "#ui/button";
 
 const minutes = Math.round(shows.reduce((sum, e) => sum + e.duration, 0) / 60);
 const stats = [
@@ -18,14 +15,9 @@ const stats = [
 const heading = "text-3xl sm:text-4xl font-bold tracking-tight mb-3";
 const link =
   "text-green-700 dark:text-green-400 hover:underline underline-offset-4";
-export default function Recap() {
+export default function Recap({ episode }: { episode: string }) {
   return (
     <main className="mx-auto w-full max-w-4xl px-4 pt-3 pb-14">
-      <title>2026 Recap · The Bikeshed Pod</title>
-      <meta
-        name="description"
-        content="A year of The Bikeshed Pod in episodes, predictions and mentions of AI. Explore the chart and hear the original predictions."
-      />
       <header className="relative isolate overflow-hidden rounded-xl bg-stone-900 text-white p-5 sm:p-10">
         <RecordArt />
         <div className="relative">
@@ -76,7 +68,20 @@ export default function Recap() {
             went from about <Anchor href="#ep26">20 open pull requests</Anchor>{" "}
             to <Anchor href="#ep28">50</Anchor> in two episodes.
           </p>
-          <MentionsChart episodes={shows} />
+          <div
+            id="mentions-chart"
+            data-episodes={JSON.stringify(
+              shows.map(({ number, title, count, note }) => ({
+                number,
+                title,
+                count,
+                note,
+              })),
+            )}
+          >
+            <MentionsChart episode={episode} episodes={shows} />
+          </div>
+          <script type="module" src="/recap.js"></script>
           <Stories />
         </section>
         <section id="bets">
@@ -100,20 +105,17 @@ export default function Recap() {
                     key={time}
                     className="flex gap-4 border-t py-4 items-start"
                   >
-                    <Button
-                      asChild
+                    <ButtonLink
                       variant="outline"
                       size="sm"
                       className="font-mono"
+
+                      href={`https://assets.bikeshedpod.com/episodes/20/audio.mp3#t=${seconds}`}
+                      aria-label={`Play ${host} at ${time}`}
                     >
-                      <a
-                        href={`https://assets.bikeshedpod.com/episodes/20/audio.mp3#t=${seconds}`}
-                        aria-label={`Play ${host} at ${time}`}
-                      >
-                        <PlayCircle aria-hidden="true" />
-                        {time}
-                      </a>
-                    </Button>
+                      <PlayCircle aria-hidden="true" />
+                      {time}
+                    </ButtonLink>
                     <p>
                       <strong>{host}</strong> · {text}
                     </p>

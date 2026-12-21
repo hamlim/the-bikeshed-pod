@@ -1,11 +1,11 @@
-import type { ReactNode } from "react";
+import type { Child } from "hono/jsx";
 
 import { cn } from "#utils/cn";
 
 type Props = {
   level: 1 | 2 | 3 | 4 | 5 | 6;
   className?: string;
-  children: ReactNode;
+  children: Child;
 };
 
 let headingStyles = {
@@ -17,7 +17,7 @@ let headingStyles = {
   h6: "text-base font-medium",
 };
 
-export function Heading({ level, className, ...rest }: Props): React.ReactNode {
+export function Heading({ level, className, ...rest }: Props) {
   let Tag = `h${level}` as keyof typeof headingStyles;
   let headingClass = headingStyles[Tag] || headingStyles.h1;
 

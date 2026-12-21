@@ -1,13 +1,21 @@
 import fs from "node:fs/promises";
 
+/** @jsxImportSource react */
+import { evaluate } from "@mdx-js/mdx";
 import watcher from "@parcel/watcher";
+import rehypeShiki from "@shikijs/rehype";
 import glob from "fast-glob";
 import matter from "gray-matter";
+import * as runtime from "hono/jsx/jsx-runtime";
 import { transformMarkdown } from "mdxlite";
 import { renderToString } from "react-dom/server";
+import rehypeMdxCodeProps from "rehype-mdx-code-props";
+import remarkFlexibleMarkers from "remark-flexible-markers";
+import remarkGfm from "remark-gfm";
 
 import { hosts } from "../src/hosts";
 import type { EpisodeMetadata, Host } from "../src/types";
+import { useMDXComponents } from "../src/utils/mdx-components";
 
 let components = {
   Anchor({ href, children }: { href: string; children: React.ReactNode }) {
@@ -52,12 +60,29 @@ async function generateMetadataAndRSS() {
   });
 
   let episodeMetadata: Array<EpisodeMetadata> = [];
+  const pages: Record<string, { html: string; blueskyPostUri?: string }> = {};
   let rssFeedData: Array<EpisodeMetadata> = [];
   for (let episode of episodeMDXFiles) {
     let fileContent = await fs.readFile(episode, "utf8");
     // parse the frontmatter
     let { data, content } = matter(fileContent);
 
+    const { default: Content } = await evaluate(content, {
+      ...runtime,
+      baseUrl: import.meta.url,
+      remarkPlugins: [remarkGfm, remarkFlexibleMarkers],
+      rehypePlugins: [
+        rehypeMdxCodeProps,
+        [
+          rehypeShiki,
+          { themes: { light: "vitesse-light", dark: "vitesse-dark" } },
+        ],
+      ],
+    });
+    pages[data.episodeId] = {
+      html: String(Content({ components: useMDXComponents() })),
+      blueskyPostUri: data.blueskyPostUri,
+    };
     episodeMetadata.push({
       episodeId: data.episodeId,
       title: data.title,
@@ -97,6 +122,7 @@ async function generateMetadataAndRSS() {
     });
   }
 
+  await fs.writeFile("./src/episode-content.json", JSON.stringify(pages));
   console.log("Writing episode metadata...");
   await fs.writeFile(
     "./src/episode-metadata.json",

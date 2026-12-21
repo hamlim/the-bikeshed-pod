@@ -1,15 +1,15 @@
-import { CommentSection } from "@hamstack/bluesky-comments";
-import { BlueskyPostEmbed } from "@hamstack/bluesky-embed-rsc";
+import type { Child } from "hono/jsx";
+import { Suspense } from "hono/jsx/streaming";
 
 import { Heading } from "#components/heading";
 
-import { hosts } from "../hosts";
 import type { HydratedFrontmatter } from "../types";
 import type { Host } from "../types";
 import { Anchor } from "./anchor";
 import { ApplePodcasts } from "./apple-podcasts";
-import { SeeDiscussionOnBluesky, ShareToBluesky } from "./bluesky-social";
-import { EpisodeMeta } from "./episode-meta";
+import { Bluesky } from "./bluesky";
+import { Discussion } from "./discussion";
+import { Share } from "./icons";
 import { Spotify } from "./spotify";
 import { YouTube, youtubeChannelUrl } from "./youtube";
 
@@ -43,21 +43,18 @@ function formatTime(time: number) {
 
 export function EpisodeContainer({
   children,
-  rawMetadata,
+  frontmatter,
+  url,
+  discussion,
 }: {
-  children: React.ReactNode;
-  rawMetadata: any;
+  children: Child;
+  frontmatter: HydratedFrontmatter;
+  url: string;
+  discussion?: string | undefined;
 }) {
-  let frontmatter: HydratedFrontmatter = {
-    ...rawMetadata,
-    hosts: rawMetadata.hosts
-      .map((host: string): Host | undefined => hosts[host])
-      .filter(Boolean) as Array<Host>,
-  };
-
+  const shareText = `The Bikeshed Podcast episode: ${frontmatter.episodeId} - ${frontmatter.title}: ${url}`;
   return (
     <article className="py-10 container max-w-[90vw] lg:max-w-4xl mx-auto">
-      <EpisodeMeta frontmatter={frontmatter} />
       <div className="p-6 bg-[var(--uchu-yin-1)] dark:bg-[var(--uchu-yin-9)] rounded-md space-y-4">
         <hgroup className="space-y-4">
           <Heading level={1}>
@@ -99,31 +96,49 @@ export function EpisodeContainer({
           </Anchor>
         </div>
         <div className="flex flex-col md:flex-row gap-2 justify-center">
-          <ShareToBluesky
-            title={`The Bikeshed Podcast episode: ${frontmatter.episodeId} - ${frontmatter.title}`}
+          <Anchor
+            href={`https://bsky.app/intent/compose?text=${encodeURIComponent(shareText)}`}
           >
+            <Share className="w-4 h-4 mr-2" />
             Share this episode on Bluesky
-          </ShareToBluesky>
-          <SeeDiscussionOnBluesky>
+          </Anchor>
+          <Anchor
+            href={
+              discussion ||
+              `https://bsky.app/search?q=${encodeURIComponent(url)}`
+            }
+          >
+            <Bluesky className="w-4 h-4 mr-2" />
             See discussion on Bluesky
-          </SeeDiscussionOnBluesky>
+          </Anchor>
         </div>
       </div>
       <hr className="my-8" />
       <section className="prose dark:prose-invert container max-w-4xl mx-auto">
         {children}
       </section>
-      <hr className="my-8" />
-      {frontmatter.blueskyPostUri && (
-        <div className="not-prose mt-10 gap-4 flex flex-col">
-          <Heading level={3}>Bluesky Post and Comments:</Heading>
-          <BlueskyPostEmbed src={frontmatter.blueskyPostUri}>
-            {null}
-          </BlueskyPostEmbed>
-          <div className="max-w-xl min-w-full sm:min-w-xl mx-auto bg-gray-50 dark:bg-gray-900 p-4 border rounded-lg">
-            <CommentSection uri={frontmatter.blueskyPostUri} />
+      {discussion && (
+        <section
+          className="mt-8 border-t pt-10 space-y-4"
+          aria-labelledby="discussion-title"
+        >
+          <Heading level={3}>
+            <span id="discussion-title">Bluesky Post and Comments:</span>
+          </Heading>
+          <div
+            id="discussion"
+            aria-live="polite"
+            className="mx-auto max-w-xl space-y-4 wrap-anywhere"
+          >
+            <Suspense
+              fallback={
+                <Anchor href={discussion}>View the thread on Bluesky</Anchor>
+              }
+            >
+              <Discussion url={discussion} />
+            </Suspense>
           </div>
-        </div>
+        </section>
       )}
     </article>
   );

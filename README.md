@@ -1,36 +1,29 @@
-# The Bikeshed Podcast Website!
+# The Bikeshed Podcast
 
-This website is built using:
+[Hono](https://hono.dev/docs/guides/jsx) renders the pages on Cloudflare Workers.
+The recap chart uses a Hono client component. With JavaScript off, the chart
+links use the `episode` query parameter.
 
-- [Garbanzo](https://github.com/hamlim/garbanzo)
-- [Waku](https://waku.gg)
-- [Orama](https://docs.orama.com/open-source) (powers the search feature)
+For episodes with a Bluesky post, the Worker streams the page first and then
+sends the post and replies as HTML. Hono uses a small inline script to replace
+the thread link. The link stays available if JavaScript is off.
 
-## Development:
+Wrangler maps React imports in the Bluesky packages to Hono JSX. The Bun patch
+uses HTML links and video controls in the post. Only a video loads `video.js`,
+which imports `hls.js` if the browser needs it.
 
-From the root of the repo, run:
+## Development
 
-- `bun install`
-- `bun run dev`
+Run `bun install` and `bun run dev`. Open the local URL that Wrangler shows.
+Run `bun run build` to generate the episode data, RSS feed, and CSS and to
+check the Worker bundle without deploying it.
 
-## Adding new Episodes:
+## Add an episode
 
-Run `bun ./scripts/new-episode.ts "episode-id"` to create a new episode mdx and page.tsx file
+Run `bun run new 41 "Episode Title"` with the episode number and title.
+Edit the frontmatter and show notes in the new MDX file. Run `bun run prebuild`
+to update the metadata and feed. Check the page at `/episodes/<number>/<slug>`.
 
-Episode ID's should follow the format of `${number}`
-
-Then fill out the frontmatter in the `mdx` file
-
-## How does ....
-
-### Search Work?
-
-In a `predev` and `prebuild` script, we build up an [Orama](https://docs.orama.com/open-source) index based on the frontmatter within each `episode-${id}.mdx` file.
-
-At runtime/request time:
-
-When a visitor loads the `/search` route, if they have a `query` query param, we load the `search-index.json` file, hydrate a new orama index, and then perform a search on it.
-
-Relavant files:
-
-- [Search page](./src/pages/search/index.tsx)
+The build renders the show notes with Hono JSX. The RSS generator uses React
+at build time. The Worker uses [Orama](https://docs.orama.com/open-source)
+to search the episode metadata and show notes at `/search?query=...`.

@@ -1,5 +1,3 @@
-import { Link } from "waku";
-
 import { Anchor } from "#components/anchor.js";
 import { ApplePodcasts } from "#components/apple-podcasts.js";
 import { Logo } from "#components/logo";
@@ -11,9 +9,9 @@ export function Nav() {
   return (
     <header className="container mx-auto max-w-4xl p-4">
       <nav className="flex justify-between items-center gap-6">
-        <Link to="/">
+        <a href="/">
           <Logo />
-        </Link>
+        </a>
         <div className="flex flex-wrap items-center justify-end gap-2 text-xl">
           <Anchor href="/about">About</Anchor>
           <Anchor href="/search">Search</Anchor>

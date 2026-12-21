@@ -1,33 +1,63 @@
-import type { ReactNode } from "react";
+import type { Child } from "hono/jsx";
 
-// import { preload } from "react-dom";
-import "../styles.css";
-// import { Provider } from "#components/audio/audio-player";
 import { Footer } from "../footer";
 import { Nav } from "../nav";
 
-function themeCheck() {
-  let prefersDarkModeQuery = window.matchMedia("(prefers-color-scheme: dark)");
-  let preferred = prefersDarkModeQuery.matches ? "dark" : "light";
-  document.documentElement.classList.add(preferred);
-  prefersDarkModeQuery.addEventListener("change", (e) => {
-    let newPreferred = e.matches ? "dark" : "light";
-    document.documentElement.classList.remove(preferred);
-    document.documentElement.classList.add(newPreferred);
-    preferred = newPreferred;
-  });
-}
-
-export default function Root({ children }: { children: ReactNode }) {
+export default function Root({
+  children,
+  title,
+  description = "Where developers debate the small stuff that matters",
+  url,
+  head,
+}: {
+  children: Child;
+  title: string;
+  description?: string;
+  url: string;
+  head?: Child;
+}) {
   return (
-    <html lang="en" suppressHydrationWarning className="h-full">
-      <head suppressHydrationWarning>
-        <title>The Bikeshed Pod</title>
+    <html lang="en" className="h-full">
+      <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta
+          property="og:image"
+          content="https://bikeshedpod.com/bikeshed-metadata-lm.png"
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={url} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:image"
+          content="https://bikeshedpod.com/bikeshed-metadata-lm.png"
+        />
+        <link rel="icon" href="/favicon.ico" />
+        <link
+          rel="apple-touch-icon"
+          sizes="180x180"
+          href="/apple-touch-icon.png"
+        />
+        <link
+          rel="icon"
+          type="image/png"
+          sizes="32x32"
+          href="/favicon-32x32.png"
+        />
+        <link
+          rel="icon"
+          type="image/png"
+          sizes="16x16"
+          href="/favicon-16x16.png"
+        />
+        <link rel="stylesheet" href="/styles.css" />
+        {head}
       </head>
       <body className="h-full flex flex-col">
-        <script
-          dangerouslySetInnerHTML={{ __html: `(${themeCheck.toString()})()` }}
-        />
         <Nav />
         {children}
         <Footer />

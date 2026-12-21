@@ -1,8 +1,8 @@
-import type * as React from "react";
+import type { JSX } from "hono/jsx";
 
 import { cn } from "#utils/cn";
 
-function Card({ className, ...props }: React.ComponentProps<"div">) {
+function Card({ className, ...props }: JSX.IntrinsicElements["div"]) {
   return (
     <div
       data-slot="card"
@@ -15,7 +15,7 @@ function Card({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
+function CardHeader({ className, ...props }: JSX.IntrinsicElements["div"]) {
   return (
     <div
       data-slot="card-header"
@@ -25,7 +25,7 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
+function CardTitle({ className, ...props }: JSX.IntrinsicElements["div"]) {
   return (
     <div
       data-slot="card-title"
@@ -35,7 +35,10 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
+function CardDescription({
+  className,
+  ...props
+}: JSX.IntrinsicElements["div"]) {
   return (
     <div
       data-slot="card-description"
@@ -45,7 +48,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function CardContent({ className, ...props }: React.ComponentProps<"div">) {
+function CardContent({ className, ...props }: JSX.IntrinsicElements["div"]) {
   return (
     <div
       data-slot="card-content"
@@ -55,7 +58,7 @@ function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
+function CardFooter({ className, ...props }: JSX.IntrinsicElements["div"]) {
   return (
     <div
       data-slot="card-footer"

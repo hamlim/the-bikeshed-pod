@@ -1,8 +1,9 @@
 # The Bikeshed Podcast
 
 [Hono](https://hono.dev/docs/guides/jsx) renders the pages on Cloudflare Workers.
-The browser uses standard links, forms, and audio controls. Only the recap chart
-loads a Hono client component. If JavaScript is off, the chart links use the
+The browser uses standard links, forms, and audio controls. The recap chart and
+Bluesky discussion use Hono client components. On episodes with a post URL,
+the browser requests the post and replies from the public Bluesky API. If JavaScript is off, the chart links use the
 `episode` query parameter to select a bar.
 
 ## Development

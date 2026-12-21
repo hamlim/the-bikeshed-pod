@@ -115,6 +115,19 @@ export function EpisodeContainer({
       <section className="prose dark:prose-invert container max-w-4xl mx-auto">
         {children}
       </section>
+      {discussion && (
+        <section
+          className="mt-8 border-t pt-8 space-y-4"
+          aria-labelledby="discussion-title"
+        >
+          <Heading level={2}>
+            <span id="discussion-title">Discussion on Bluesky</span>
+          </Heading>
+          <div id="discussion" data-post={discussion} aria-live="polite" />
+          <Anchor href={discussion}>View the thread on Bluesky</Anchor>
+          <script type="module" src="/discussion.js"></script>
+        </section>
+      )}
     </article>
   );
 }

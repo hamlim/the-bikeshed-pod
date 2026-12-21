@@ -31,3 +31,5 @@ export const Disc3 = icon(icons.Disc3);
 export const Rss = icon(icons.Rss);
 export const Search = icon(icons.Search);
 export const Share = icon(icons.Share);
+export const Shuffle = icon(icons.Shuffle);
+export const ArrowRight = icon(icons.ArrowRight);

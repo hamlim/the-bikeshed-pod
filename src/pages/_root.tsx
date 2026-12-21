@@ -54,6 +54,7 @@ export default function Root({
           sizes="16x16"
           href="/favicon-16x16.png"
         />
+        <script defer src="/shed.js"></script>
         <link rel="stylesheet" href="/styles.css" />
         {head}
       </head>

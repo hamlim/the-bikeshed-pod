@@ -1,5 +1,6 @@
 import { Anchor } from "#components/anchor.js";
 import { ApplePodcasts } from "#components/apple-podcasts.js";
+import { Search } from "#components/icons";
 import { Logo } from "#components/logo";
 import { Rss } from "#components/rss";
 import { Spotify } from "#components/spotify.js";
@@ -7,15 +8,17 @@ import { YouTube, youtubeChannelUrl } from "#components/youtube";
 
 export function Nav() {
   return (
-    <header className="container mx-auto max-w-4xl p-4">
-      <nav className="flex justify-between items-center gap-6">
-        <a href="/">
-          <Logo />
+    <header className="mast">
+      <nav className="wrap">
+        <a href="/" className="brand" aria-label="The Bikeshed Pod home">
+          <Logo attributes={{ "aria-hidden": "true" }} />
         </a>
-        <div className="flex flex-wrap items-center justify-end gap-2 text-xl">
-          <Anchor href="/about">About</Anchor>
-          <Anchor href="/search">Search</Anchor>
-          <Anchor href="/episodes">Episodes</Anchor>
+        <a href="/episodes">Episodes</a>
+        <a href="/about">About</a>
+        <a href="/search" aria-label="Search">
+          <Search /> <span>Search</span>
+        </a>
+        <div className="services">
           <Anchor href="https://open.spotify.com/show/7njrdM3LvNPnqSftswTkjn?si=5cc424416eaa4b35">
             <Spotify className="w-6 h-6" />{" "}
             <span className="sr-only">Find us on Spotify</span>

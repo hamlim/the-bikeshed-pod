@@ -10,7 +10,7 @@ export function Logo({
   return (
     <svg
       width="125"
-      height="61"
+      height="64"
       {...attributes}
       className={className}
       xmlns="http://www.w3.org/2000/svg"
@@ -18,7 +18,7 @@ export function Logo({
       version="1.1"
       x="0px"
       y="0px"
-      viewBox="0 0 1214 593"
+      viewBox="-12 -20 1238 633"
     >
       <title>The Bikeshed Podcast</title>
       <path

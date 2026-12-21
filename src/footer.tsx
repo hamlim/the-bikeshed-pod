@@ -15,7 +15,7 @@ function getPreferredSocial(host: Host): string {
 
 export function Footer() {
   return (
-    <footer className="container mx-auto max-w-4xl p-4 grid sm:grid-cols-[auto_auto] justify-between gap-8">
+    <footer className="wrap grid sm:grid-cols-[auto_auto] justify-between gap-8">
       {/* Left Column - Podcast Links */}
       <nav className="flex flex-col gap-2 items-start">
         <Anchor href="/rss.xml" target="_blank" rel="noreferrer">

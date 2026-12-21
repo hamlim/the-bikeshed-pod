@@ -416,26 +416,9 @@ h2 {
 
 /* Questions */
 
-.section-intro {
-  display: grid;
-  gap: 1rem 4rem;
-  margin-bottom: clamp(2rem, 5vw, 3.5rem);
-}
-
-.section-intro p {
-  max-width: 34rem;
-  font-size: 1.125rem;
-}
-
-@media (min-width: 60rem) {
-  .section-intro {
-    grid-template-columns: 1.1fr 1fr;
-    align-items: end;
-  }
-}
-
 .questions {
   display: grid;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
   gap: clamp(1.75rem, 3.5vw, 2.75rem);
 }
 
@@ -461,15 +444,6 @@ a.question-text:hover {
   text-decoration: underline;
   text-decoration-thickness: 4px;
   text-underline-offset: 0.18em;
-}
-
-.question-reactor {
-  /* Keeps this bar on the same scale as the rows that have a play button. */
-  padding-right: calc(3.25rem + clamp(1rem, 3vw, 2.5rem));
-}
-
-.question-reactor > div {
-  grid-column: 1 / -1;
 }
 
 .time-bar {
@@ -662,7 +636,6 @@ a.question-text:hover {
   font-size: 1.1875rem;
 }
 
-.about-text h2,
 .about-hosts {
   margin-top: clamp(2rem, 4vw, 3.5rem);
 }

@@ -16,16 +16,8 @@ export default function AboutPage() {
           from choice of tools to architectural decisions, we explore the
           reasons behind our preferences and practices.
         </p>
-        <h2>Why a bike shed?</h2>
-        <p>
-          In <cite>Parkinson's Law</cite> (1957), C. Northcote Parkinson
-          describes a finance committee. It approves an atomic reactor in two
-          and a half minutes, because few members understand reactors. It then
-          debates a bike shed for forty-five minutes, because everyone
-          understands a shed. Developers call this bikeshedding.
-        </p>
       </div>
-      <h2 className="about-hosts">The committee</h2>
+      <h2 className="about-hosts">The hosts</h2>
       <HostList />
     </main>
   );

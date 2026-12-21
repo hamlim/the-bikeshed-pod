@@ -66,24 +66,8 @@ export default function Home() {
       </Shed>
 
       <section className="wrap section">
-        <div className="section-intro">
-          <h2>Small questions, and how long we spent on them</h2>
-          <p>
-            In 1957, C. Northcote Parkinson described a committee that approved
-            a nuclear reactor in two and a half minutes, then debated a bike
-            shed for forty-five. We skip the reactor.
-          </p>
-        </div>
+        <h2>Small questions, and how long we spent on them</h2>
         <ul className="questions">
-          <li className="question-reactor">
-            <div>
-              <p className="question-text">Should we build the reactor?</p>
-              <TimeBar
-                seconds={150}
-                label="2.5 min (their committee, not us)"
-              />
-            </div>
-          </li>
           {questions.map(({ episode, question }) => (
             <li key={episode.episodeId}>
               <div>
@@ -115,7 +99,7 @@ export default function Home() {
       </section>
 
       <section className="wrap section">
-        <h2>The committee</h2>
+        <h2>The hosts</h2>
         <HostList />
       </section>
     </main>

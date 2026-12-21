@@ -21,7 +21,7 @@
     "src/episode-content.json",
     "public/styles.css",
     "public/recap.js",
-    "public/discussion.js",
+    "public/video.js",
     "public/clients/**",
     "worker-configuration.d.ts"
   ]

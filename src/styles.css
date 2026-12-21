@@ -375,3 +375,17 @@ mark {
     color: currentColor;
   }
 }
+
+/* Make the post link cover the card while keeping embedded links usable. */
+#discussion article {
+  position: relative;
+}
+#discussion article footer a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+#discussion article :is(a:not(footer a), video) {
+  position: relative;
+  z-index: 1;
+}

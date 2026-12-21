@@ -1,10 +1,16 @@
 # The Bikeshed Podcast
 
 [Hono](https://hono.dev/docs/guides/jsx) renders the pages on Cloudflare Workers.
-The browser uses standard links, forms, and audio controls. The recap chart and
-Bluesky discussion use Hono client components. On episodes with a post URL,
-the browser requests the post and replies from the public Bluesky API. If JavaScript is off, the chart links use the
-`episode` query parameter to select a bar.
+The recap chart uses a Hono client component. With JavaScript off, the chart
+links use the `episode` query parameter.
+
+For episodes with a Bluesky post, the Worker streams the page first and then
+sends the post and replies as HTML. Hono uses a small inline script to replace
+the thread link. The link stays available if JavaScript is off.
+
+Wrangler maps React imports in the Bluesky packages to Hono JSX. The Bun patch
+uses HTML links and video controls in the post. Only a video loads `video.js`,
+which imports `hls.js` if the browser needs it.
 
 ## Development
 

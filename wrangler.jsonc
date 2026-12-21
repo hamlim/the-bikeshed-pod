@@ -3,6 +3,11 @@
   "name": "bikeshed-pod-site-v2",
   "compatibility_date": "2024-09-23",
   "compatibility_flags": ["nodejs_als"],
+  "alias": {
+    "react": "hono/jsx",
+    "react-dom": "hono/jsx",
+    "react/jsx-runtime": "hono/jsx/jsx-runtime",
+  },
   "main": "./src/server-entry.tsx",
   "assets": {
     "directory": "./public",

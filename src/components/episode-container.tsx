@@ -1,4 +1,5 @@
 import type { Child } from "hono/jsx";
+import { Suspense } from "hono/jsx/streaming";
 
 import { Heading } from "#components/heading";
 
@@ -7,6 +8,7 @@ import type { Host } from "../types";
 import { Anchor } from "./anchor";
 import { ApplePodcasts } from "./apple-podcasts";
 import { Bluesky } from "./bluesky";
+import { Discussion } from "./discussion";
 import { Share } from "./icons";
 import { Spotify } from "./spotify";
 import { YouTube, youtubeChannelUrl } from "./youtube";
@@ -125,13 +127,17 @@ export function EpisodeContainer({
           </Heading>
           <div
             id="discussion"
-            data-post={discussion}
             aria-live="polite"
             className="mx-auto max-w-xl space-y-4 wrap-anywhere"
           >
-            <Anchor href={discussion}>View the thread on Bluesky</Anchor>
+            <Suspense
+              fallback={
+                <Anchor href={discussion}>View the thread on Bluesky</Anchor>
+              }
+            >
+              <Discussion url={discussion} />
+            </Suspense>
           </div>
-          <script type="module" src="/discussion.js"></script>
         </section>
       )}
     </article>

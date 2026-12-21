@@ -16,7 +16,13 @@ import Episodes from "./pages/episodes";
 import Search from "./pages/search";
 
 const app = new Hono();
-app.use(jsxRenderer());
+app.use(
+  jsxRenderer(undefined, (c) => ({
+    stream: c.req.path.startsWith("/episodes/")
+      ? { "Content-Type": "text/html; charset=UTF-8" }
+      : false,
+  })),
+);
 app.use(trimTrailingSlash());
 app.use(async (c, next) => {
   const visitor = c.req.header("cf-visitor");

@@ -25,7 +25,7 @@
     "predeploy": "bun run build",
     "deploy": "wrangler deploy",
     "css": "tailwindcss -i src/styles.css -o public/styles.css --minify",
-    "clients": "esbuild src/components/recap/recap.tsx src/components/discussion.tsx --bundle --minify --format=esm --outdir=public --alias:react=hono/jsx/dom --alias:react-dom=hono/jsx/dom --entry-names=\"[name]\""
+    "clients": "esbuild src/components/recap/recap.tsx src/components/discussion.tsx --bundle --minify --format=esm --splitting --chunk-names=clients/[name]-[hash] --outdir=public --alias:react=hono/jsx/dom --alias:react-dom=hono/jsx/dom --entry-names=\"[name]\""
   },
   "dependencies": {
     "@orama/orama": "3.1.18",
@@ -78,5 +78,8 @@
     "unified": "11.0.5",
     "unist-util-visit": "5.1.0",
     "wrangler": "4.147.0"
+  },
+  "patchedDependencies": {
+    "@hamstack/bluesky-embed-rsc@1.0.2": "patches/@hamstack%2Fbluesky-embed-rsc@1.0.2.patch"
   }
 }

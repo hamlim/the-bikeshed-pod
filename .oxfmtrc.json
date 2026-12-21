@@ -22,6 +22,7 @@
     "public/styles.css",
     "public/recap.js",
     "public/discussion.js",
+    "public/clients/**",
     "worker-configuration.d.ts"
   ]
 }

@@ -1,0 +1,44 @@
+diff --git a/dist/video.js b/dist/video.js
+index cecb419490ffa5efa6401dce953a9bc4f5df82d8..e3eef53d686e193f305485a475de3686935c7cdd 100644
+--- a/dist/video.js
++++ b/dist/video.js
+@@ -1,20 +1,30 @@
+ "use client";
+-import Hls from "hls.js";
+ import { useEffect, useRef } from "react";
+ import { AspectRatio } from "./aspect-ratio.js";
+ import { jsx as _jsx } from "react/jsx-runtime";
+ export function Video({ playlist, width, height, className,...props }) {
+ 	let videoRef = useRef(null);
+ 	useEffect(() => {
+-		if (videoRef.current) {
+-			if (Hls.isSupported()) {
+-				let hls = new Hls();
+-				hls.loadSource(playlist);
+-				hls.attachMedia(videoRef.current);
+-			} else if (videoRef.current.canPlayType("application/vnd.apple.mpegurl")) {
+-				videoRef.current.src = playlist;
+-			}
++		const video = videoRef.current;
++		if (!video) return;
++		if (video.canPlayType("application/vnd.apple.mpegurl")) {
++			video.src = playlist;
++			return;
+ 		}
++		let cancelled = false;
++		let hls;
++		import("hls.js").then(({ default: Hls }) => {
++			if (cancelled || !Hls.isSupported()) return;
++			hls = new Hls();
++			hls.loadSource(playlist);
++			hls.attachMedia(video);
++		}).catch(() => {
++			if (!cancelled) video.src = playlist;
++		});
++		return () => {
++			cancelled = true;
++			hls?.destroy();
++		};
+ 	}, [playlist]);
+ 	function handleClickCapture(event) {
+ 		event.stopPropagation();

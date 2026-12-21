@@ -1,6 +1,5 @@
 "use client";
 
-import { Share } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
@@ -24,7 +23,7 @@ export function ShareToBluesky({
     <Anchor
       href={`https://bsky.app/intent/compose?text=${encodeURIComponent(`${title}: ${url}`)}`}
     >
-      <Share className="w-4 h-4 mr-2" />
+      <Bluesky className="w-4 h-4 mr-2" />
       {children}
     </Anchor>
   );

@@ -1,37 +1,39 @@
 import { Link } from "waku";
 
-import { Heading } from "#components/heading";
-import { Card, CardContent } from "#components/ui/card";
-import { Button } from "#ui/button";
+import { episodePath, formatMinutes } from "#utils/episodes";
 
+import { episodePaint, paintVars } from "../paints";
 import type { EpisodeMetadata } from "../types";
+import { BlockText } from "./blocks";
 
+/** An episode as a paint chip from a hardware store. */
 export function EpisodeCard({ episode }: { episode: EpisodeMetadata }) {
   return (
-    <Card>
-      <CardContent className="p-6">
-        <Heading level={4}>
-          {episode.episodeId} - {episode.title}
-        </Heading>
-        <div className="flex justify-between items-start pt-4">
-          <div className="grow">
-            <p className="mb-4">{episode.shortDescription}</p>
-            <div className="flex gap-2 justify-end">
-              <Button asChild variant="outline" size="sm">
-                <Link
-                  to={
-                    `/episodes/${episode.episodeId.toLowerCase()}/${episode.slug}` as Parameters<
-                      typeof Link
-                    >[0]["to"]
-                  }
-                >
-                  View Details
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
+    <li className="chip" style={paintVars(episodePaint(episode.episodeId))}>
+      <Link to={episodePath(episode) as "/"}>
+        <span className="chip-color">
+          <BlockText text={episode.episodeId} />
+        </span>
+        <span className="chip-label">
+          <span className="sr-only">Episode {episode.episodeId}: </span>
+          <span className="chip-title">{episode.title}</span>
+          <span className="chip-length">{formatMinutes(episode.duration)}</span>
+        </span>
+      </Link>
+    </li>
+  );
+}
+
+export function EpisodeGrid({
+  episodes,
+}: {
+  episodes: Array<EpisodeMetadata>;
+}) {
+  return (
+    <ul className="chips">
+      {episodes.map((episode) => (
+        <EpisodeCard key={episode.episodeId} episode={episode} />
+      ))}
+    </ul>
   );
 }

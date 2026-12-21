@@ -1,159 +1,120 @@
-import { Mic2, PlayCircle, Rss } from "lucide-react";
 import { Link } from "waku";
 
-import { Anchor } from "#components/anchor";
-import { EpisodeCard } from "#components/episode-card";
-import { Logo } from "#components/logo";
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "#components/ui/card";
+import { PlayButton } from "#components/audio/player";
+import { EpisodeGrid } from "#components/episode-card";
+import { HostList } from "#components/host-list";
+import { Shed } from "#components/shed";
+import { SiteMeta } from "#components/site-meta";
 import episodeMetadata from "#episode-metadata";
-import { Button } from "#ui/button";
+import { episodePath, formatMinutes, toTrack } from "#utils/episodes";
 
-let latestEpisodes = episodeMetadata.slice(0, 3);
+import type { EpisodeMetadata } from "../types";
 
-let latestEpisode = latestEpisodes[0];
+let episodes = episodeMetadata as Array<EpisodeMetadata>;
+let latestEpisode = episodes[0];
+let recentEpisodes = episodes.slice(0, 10);
+
+// Older episodes that work well as a first listen, each as a single question.
+let questions = [
+  { episodeId: "27", question: "Should you stop using plan mode?" },
+  { episodeId: "11", question: "Are five-minute deploys worth it?" },
+  { episodeId: "15", question: "Build your internal tools, or buy them?" },
+  { episodeId: "5", question: "Are tests worth the effort?" },
+  { episodeId: "9", question: "Are React Server Components risky?" },
+].flatMap(({ episodeId, question }) => {
+  let episode = episodes.find((item) => item.episodeId === episodeId);
+  return episode ? [{ episode, question }] : [];
+});
+
+let longest = Math.max(...questions.map(({ episode }) => episode.duration));
+
+function TimeBar({ seconds, label }: { seconds: number; label: string }) {
+  return (
+    <span className="time-bar">
+      <span style={{ width: `${(seconds / longest) * 100}%` }} />
+      <span>{label}</span>
+    </span>
+  );
+}
 
 export default function Home() {
   return (
-    <>
-      <meta
-        name="description"
-        content="Where developers debate the small stuff that matters"
-      />
-      <meta property="og:title" content="The Bikeshed Pod" />
-      <meta
-        property="og:description"
-        content="Where developers debate the small stuff that matters"
-      />
-      <meta property="og:image" content="/bikeshed-metadata-lm.png" />
-      <meta property="og:type" content="website" />
-      <meta property="og:url" content="https://bikeshedpod.com" />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:image" content="/bikeshed-metadata-lm.png" />
-      <link rel="icon" href="/favicon.ico" />
-      <link
-        rel="apple-touch-icon"
-        sizes="180x180"
-        href="/apple-touch-icon.png"
-      />
-      <link
-        rel="icon"
-        type="image/png"
-        sizes="32x32"
-        href="/favicon-32x32.png"
-      />
-      <link
-        rel="icon"
-        type="image/png"
-        sizes="16x16"
-        href="/favicon-16x16.png"
-      />
-      <main className="flex grow flex-col">
-        {/* Hero Section */}
-        <section className="px-4 py-24 md:px-6 lg:px-8 bg-stone-900">
-          <div className="container mx-auto max-w-4xl">
-            <div className="text-center space-y-4">
-              <h1 className="text-4xl md:text-6xl font-bold text-white dark:text-base text-center">
-                <Logo
-                  className="inline-block mb-8"
-                  attributes={{
-                    role: "graphics-symbol",
-                    width: "300",
-                    height: "146",
-                  }}
-                />
-              </h1>
-              <p className="text-xl max-w-2xl mx-auto text-white dark:text-base">
-                Where developers debate the small stuff that <s>doesn't</s>{" "}
-                matter
-                <mark>(s)</mark>
-                <span className="inline-block align-middle ml-0.5 w-[2px] h-[1.2em] bg-white animate-cursor" />
-                . Join us for in-depth discussions about coding practices,
-                tools, and tech decisions.
+    <main>
+      <SiteMeta />
+      <Shed>
+        <div className="hero-pitch">
+          <p className="hero-line">
+            Three engineers argue about the small stuff in software.
+          </p>
+          {latestEpisode ? (
+            <div className="hero-latest">
+              <PlayButton track={toTrack(latestEpisode)}>
+                Play the latest episode
+              </PlayButton>
+              <p>
+                <Link to={episodePath(latestEpisode) as "/"}>
+                  {latestEpisode.title}
+                </Link>
+                , {formatMinutes(latestEpisode.duration)}
               </p>
-              {latestEpisode ? (
-                <div className="flex gap-4 justify-center pt-8">
-                  <Button asChild size="lg" className="gap-2">
-                    <Link
-                      to={`/episodes/${latestEpisode.episodeId.toLowerCase()}/${latestEpisode.slug}`}
-                    >
-                      <PlayCircle className="w-5 h-5" />
-                      Latest Episode
-                    </Link>
-                  </Button>
-                </div>
-              ) : null}
             </div>
-          </div>
-        </section>
+          ) : null}
+        </div>
+      </Shed>
 
-        {/* Features Section */}
-        <section className="px-4 py-16 md:px-6 lg:px-8">
-          <div className="container mx-auto max-w-4xl">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Mic2 className="w-5 h-5" />
-                    <span>
-                      Weekly<em>ish</em>
-                    </span>{" "}
-                    Episodes
-                  </CardTitle>
-                  <CardDescription>
-                    New episodes (usually) every week discussing the latest in
-                    tech
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Rss className="w-5 h-5" />
-                    Available Everywhere
-                  </CardTitle>
-                  <CardDescription>
-                    Listen on{" "}
-                    <Anchor href="https://open.spotify.com/show/7njrdM3LvNPnqSftswTkjn?si=5cc424416eaa4b35">
-                      Spotify
-                    </Anchor>
-                    ,{" "}
-                    <Anchor href="https://podcasts.apple.com/us/podcast/the-bikeshed-pod/id1802688284">
-                      Apple Podcasts
-                    </Anchor>
-                    , or{" "}
-                    <Anchor href="/rss.xml" target="_blank" rel="noreferrer">
-                      your favorite platform
-                    </Anchor>
-                  </CardDescription>
-                </CardHeader>
-              </Card>
+      <section className="wrap section">
+        <div className="section-intro">
+          <h2>Small questions, and how long we spent on them</h2>
+          <p>
+            In 1957, C. Northcote Parkinson described a committee that approved
+            a nuclear reactor in two and a half minutes, then debated a bike
+            shed for forty-five. We skip the reactor.
+          </p>
+        </div>
+        <ul className="questions">
+          <li className="question-reactor">
+            <div>
+              <p className="question-text">Should we build the reactor?</p>
+              <TimeBar
+                seconds={150}
+                label="2.5 min (their committee, not us)"
+              />
             </div>
-          </div>
-        </section>
+          </li>
+          {questions.map(({ episode, question }) => (
+            <li key={episode.episodeId}>
+              <div>
+                <Link
+                  className="question-text"
+                  to={episodePath(episode) as "/"}
+                >
+                  {question}
+                </Link>
+                <TimeBar
+                  seconds={episode.duration}
+                  label={formatMinutes(episode.duration)}
+                />
+              </div>
+              <PlayButton track={toTrack(episode)} />
+            </li>
+          ))}
+        </ul>
+      </section>
 
-        {/* Latest Episodes Section */}
-        {episodeMetadata.length ? (
-          <section className="px-4 py-16 md:px-6 lg:px-8">
-            <div className="container mx-auto max-w-4xl">
-              <div className="flex justify-between items-center mb-8">
-                <h2 className="text-3xl font-bold">Latest Episodes</h2>
-                <Anchor href="/episodes">View All Episodes</Anchor>
-              </div>
-              <div className="grid gap-6">
-                {latestEpisodes.map((episode) => (
-                  <EpisodeCard key={episode.id} episode={episode} />
-                ))}
-                <Anchor href="/episodes">View All Episodes</Anchor>
-              </div>
-            </div>
-          </section>
-        ) : null}
-      </main>
-    </>
+      <section className="chip-section">
+        <div className="wrap section">
+          <div className="section-row">
+            <h2>Recent episodes</h2>
+            <Link to="/episodes">See all {episodes.length} episodes</Link>
+          </div>
+          <EpisodeGrid episodes={recentEpisodes} />
+        </div>
+      </section>
+
+      <section className="wrap section">
+        <h2>The committee</h2>
+        <HostList />
+      </section>
+    </main>
   );
 }

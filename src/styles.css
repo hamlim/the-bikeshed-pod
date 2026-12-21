@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./site.css" layer(components);
 
 @plugin "tailwindcss-animate";
 @plugin "@tailwindcss/typography";
@@ -243,16 +244,14 @@ html.dark .shiki span {
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.87 0 0);
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: var(--paper);
+  --foreground: var(--ink);
 
-  --font-geist-sans: "Helvetica", sans-serif;
+  --font-geist-sans: "Hanken Grotesk", "Helvetica", sans-serif;
   --font-geist-mono: "Helvetica", monospace;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
   --card: oklch(0.145 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.145 0 0);
@@ -337,35 +336,22 @@ html.dark .shiki span {
 
 /* Custom fonts */
 @font-face {
-  font-family: "GeistSans";
-  src: url("/geist-regular.woff2") format("woff2");
-  font-weight: normal;
-  font-style: normal;
+  font-family: "Anybody";
+  src: url("/anybody-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: "GeistMono";
-  src: url("/geistmono-regular.woff2") format("woff2");
-  font-weight: normal;
-  font-style: normal;
+  font-family: "Hanken Grotesk";
+  src: url("/hanken-grotesk-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
 }
 
 mark {
   background-color: var(--uchu-yellow-4);
-}
-
-@keyframes cursor {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-}
-
-.animate-cursor {
-  animation: cursor 1s ease-in-out infinite;
 }
 
 @layer utilities {

@@ -4,15 +4,13 @@ import type {
   Result as OramaResult,
   Results as OramaResults,
 } from "@orama/orama";
-import { Search } from "lucide-react";
+import { Link } from "waku";
 import type { PageProps } from "waku/router";
 
-import { EpisodeCard } from "#components/episode-card.js";
-import { Heading } from "#components/heading";
-import { Input } from "#components/ui/input";
-import { Label } from "#components/ui/label";
+import { EpisodeGrid } from "#components/episode-card";
+import { EpisodeSearch } from "#components/episode-search";
+import { SiteMeta } from "#components/site-meta";
 import episodeMetadata from "#episode-metadata";
-import { Button } from "#ui/button";
 
 import { hosts } from "../../hosts";
 import type { EpisodeMetadata, Host, SearchEpisodeMetadata } from "../../types";
@@ -107,83 +105,21 @@ export default async function SearchPage({
   }
 
   return (
-    <>
-      <meta
-        name="description"
-        content="Where developers debate the small stuff that matters"
-      />
-      <title>Search The Bikeshed Pod Episodes</title>
-      <meta property="og:title" content="Search The Bikeshed Pod Episodes" />
-      <meta
-        property="og:description"
-        content="Where developers debate the small stuff that matters"
-      />
-      <meta property="og:image" content="/bikeshed-metadata-lm.png" />
-      <meta property="og:type" content="website" />
-      <meta property="og:url" content="https://bikeshedpod.com" />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:image" content="/bikeshed-metadata-lm.png" />
-      <link rel="icon" href="/favicon.ico" />
-      <link
-        rel="apple-touch-icon"
-        sizes="180x180"
-        href="/apple-touch-icon.png"
-      />
-      <link
-        rel="icon"
-        type="image/png"
-        sizes="32x32"
-        href="/favicon-32x32.png"
-      />
-      <link
-        rel="icon"
-        type="image/png"
-        sizes="16x16"
-        href="/favicon-16x16.png"
-      />
-      <main className="container mx-auto max-w-[90vw] md:max-w-4xl py-12 grow">
-        <Heading level={2}>Search</Heading>
-        <search>
-          <form className="flex gap-4 my-8" action="/search">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-3 h-4 w-4 text-stone-500" />
-              <Label>
-                <span className="sr-only">
-                  Search episodes by title, description, or keywords
-                </span>
-                <Input
-                  name="query"
-                  placeholder="Search episodes..."
-                  className="pl-10"
-                  defaultValue={query}
-                />
-              </Label>
-            </div>
-            <Button type="submit">Search</Button>
-          </form>
-        </search>
-
-        <div className="grid gap-6">
-          {query ? (
-            <>
-              {results.length > 0 ? (
-                results.map((episode) => (
-                  <EpisodeCard key={episode.episodeId} episode={episode} />
-                ))
-              ) : (
-                <div className="text-center text-stone-500">
-                  No results found for "{query}"
-                </div>
-              )}
-            </>
-          ) : (
-            <div className="text-center text-stone-500">
-              Search for episodes by title, description, or keywords
-            </div>
-          )}
-        </div>
-      </main>
-    </>
+    <main className="wrap section page">
+      <SiteMeta title="Search The Bikeshed Pod Episodes" />
+      <div className="page-head">
+        <h1>Search episodes</h1>
+        <EpisodeSearch query={query} />
+      </div>
+      {results.length > 0 ? <EpisodeGrid episodes={results} /> : null}
+      {query && results.length === 0 ? (
+        <p>
+          No episodes match "{query}". Try a broader word, or{" "}
+          <Link to="/episodes">look through all episodes</Link>.
+        </p>
+      ) : null}
+      {query ? null : <p>Search by title, description, or keyword.</p>}
+    </main>
   );
 }
 

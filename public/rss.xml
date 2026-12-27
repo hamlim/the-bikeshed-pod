@@ -31,6 +31,46 @@
         
           <item>
             <!-- Required Item Elements -->
+            <title>Your Manager Is Not Your Therapist</title>
+            <enclosure url="https://assets.bikeshedpod.com/episodes/41/audio.mp3"
+                      type="audio/mpeg"
+                      length="80943567"/>
+            <guid isPermaLink="false">41</guid>
+
+            <!-- Recommended Item Elements -->
+            <link>https://bikeshedpod.com/episodes/41/your-manager-is-not-your-therapist</link>
+            <pubDate>Sun, 27 Dec 2026 17:00:17 GMT</pubDate>
+            <description><![CDATA[Scott, Dillon, and Matt welcome their first guest, Eric Hermanson, who managed all three of them at Wayfair. They ask how honest you should be with your manager, what a manager should do when you're stuck, and how to get more out of a one-on-one. Plus, Eric looks back on the feedback that helped him and the manager he wishes he had tried harder with.]]></description>
+            <content:encoded><![CDATA[<h2>Summary</h2>
+<p>Everyone tells you to be honest with your manager. Then the one-on-one starts, and you say everything is fine. <strong>Eric Hermanson</strong> managed all three hosts on the design system team at Wayfair. He joins as the show&#x27;s first guest to help work out how much to share.</p>
+<h3>The one-on-one version of you</h3>
+<p>Dillon goes into one-on-ones with a plan to be super honest, then turns into a &quot;business version&quot; of himself and says yes to everything. Matt does the same. He can have ten things on his mind and still tell his manager he has nothing else to discuss.</p>
+<p>Eric&#x27;s answer starts with &quot;it depends,&quot; which Matt points out is Scott&#x27;s line. If a project is late, say so before it surprises anyone. You don&#x27;t have to add that it&#x27;s late because you were interviewing last week. Some things are your business and not your manager&#x27;s.</p>
+<h3>Who does the fighting?</h3>
+<p>Scott describes a cross-team problem where he had plenty of meetings and ideas but couldn&#x27;t get <strong>buy-in</strong>. He asks what a manager should do at that point. Eric would expect a senior engineer to push most of the work forward, with the manager kept in the loop and ready to <strong>unblock</strong> them.</p>
+<p>Matt wants a manager who fights for you without fighting your fights. Eric&#x27;s best example is Kristen, a former manager who brought him into the meetings with leadership instead of having them behind closed doors.</p>
+<h3>Trust goes both ways</h3>
+<p>Eric had no manager training and says he was &quot;winging it the whole time.&quot; Critical feedback helped, including when Matt passed along what other people on the team didn&#x27;t feel comfortable saying. His hardest job was helping people who wouldn&#x27;t open up.</p>
+<p>He has been on the other side too. Near the end of his time at Wayfair, he had a manager he didn&#x27;t get along with and put in very little effort. He regrets that now. Matt adds that one bad manager can leave you guarded with every manager who follows.</p>
+<h3>What to ask in a one-on-one</h3>
+<p>Don&#x27;t make a habit of skipping them. If you run out of topics, the group has some suggestions:</p>
+<ul>
+<li><strong>How are you doing?</strong> Matt&#x27;s opener gets &quot;all right&quot; most of the time, but sometimes you learn more.</li>
+<li><strong>How is the project going?</strong> Dillon finds that answering out loud helps him spot risks he hadn&#x27;t stopped to think about.</li>
+<li><strong>What could I be doing better?</strong> This one only works if both people are comfortable enough to answer it.</li>
+</ul>
+<p>Matt also recommends a <strong>five-minute 360 review</strong>. Every other week, each person brings one thing the other did well and one thing they could have done better.</p>
+<h3>Your manager is not your therapist</h3>
+<p>Dillon&#x27;s advice is to take personal problems to friends, family, or a professional. Matt and Scott think it still helps to tell your manager that you&#x27;re going through something, without the details. That gives them a chance to support you before they jump to conclusions.</p>
+<p>Eric makes the case for privacy as well. You don&#x27;t owe your manager anything about your personal life. If you&#x27;d rather keep it to yourself, be more open about your work and what you want to learn.</p>]]></content:encoded>
+            <itunes:duration>2530</itunes:duration>
+            <podcast:transcript url="https://assets.bikeshedpod.com/episodes/41/captions.vtt" type="text/vtt"/>
+            <itunes:explicit>true</itunes:explicit>
+          </item>
+        
+
+          <item>
+            <!-- Required Item Elements -->
             <title>Build a Software Factory, Make No Mistakes</title>
             <enclosure url="https://assets.bikeshedpod.com/episodes/40/audio.mp3"
                       type="audio/mpeg"

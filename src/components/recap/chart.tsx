@@ -55,7 +55,7 @@ export function MentionsChart({
             className="group flex flex-1 items-end px-px sm:px-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-green-600"
           >
             <span
-              className="block w-full rounded-t-sm bg-violet-400 group-hover:bg-violet-500 group-aria-[current=true]:bg-green-700 dark:group-aria-[current=true]:bg-lime-300"
+              className="block w-full rounded-t-sm bg-foreground/30 group-hover:bg-foreground/60 group-aria-[current=true]:bg-[var(--bar)]"
               style={{ height: `max(4px, ${(100 * e.count) / peak}%)` }}
             />
           </a>
@@ -93,7 +93,7 @@ export function MentionsChart({
       >
         <div className="flex flex-wrap justify-between gap-x-3 font-bold mb-1">
           <a
-            className="hover:underline text-green-700 dark:text-green-400"
+            className="underline underline-offset-4"
             href={`#ep${selected.number}`}
           >
             #{selected.number} · {selected.title}

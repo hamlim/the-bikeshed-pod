@@ -14,6 +14,6 @@
 .recap-sections:has(#story:target) a[href="#story"],
 .recap-sections:has(#bets:target) a[href="#bets"],
 .recap-sections:has(#list:target, #list :target) a[href="#list"] {
-  border-color: var(--color-green-600);
+  border-color: var(--bar);
   color: var(--foreground);
 }

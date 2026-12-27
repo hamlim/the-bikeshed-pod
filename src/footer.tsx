@@ -1,59 +1,61 @@
-import { Anchor } from "#components/anchor";
-import { ApplePodcasts } from "#components/apple-podcasts.js";
-import { Bluesky } from "#components/bluesky.js";
-import { Discord } from "#components/discord.js";
+import { ApplePodcasts } from "#components/apple-podcasts";
+import { BlockText } from "#components/blocks";
+import { Bluesky } from "#components/bluesky";
+import { Discord } from "#components/discord";
 import { Rss } from "#components/rss";
-import { Spotify } from "#components/spotify.js";
+import { Spotify } from "#components/spotify";
 import { YouTube, youtubeChannelUrl } from "#components/youtube";
 
 import { hosts } from "./hosts";
-import type { Host } from "./types";
-
-function getPreferredSocial(host: Host): string {
-  return host.socials.website;
-}
 
 export function Footer() {
   return (
-    <footer className="wrap grid sm:grid-cols-[auto_auto] justify-between gap-8">
-      {/* Left Column - Podcast Links */}
-      <nav className="flex flex-col gap-2 items-start">
-        <Anchor href="/rss.xml" target="_blank" rel="noreferrer">
-          <Rss className="w-4 h-4 mr-2" /> RSS Feed
-        </Anchor>
-        <Anchor href="https://podcasts.apple.com/us/podcast/the-bikeshed-pod/id1802688284">
-          <ApplePodcasts className="w-4 h-4 mr-2" /> Apple Podcasts
-        </Anchor>
-        <Anchor href="https://open.spotify.com/show/7njrdM3LvNPnqSftswTkjn?si=5cc424416eaa4b35">
-          <Spotify className="w-4 h-4 mr-2" /> Spotify
-        </Anchor>
-        <Anchor href={youtubeChannelUrl}>
-          <YouTube className="w-4 h-4 mr-2" /> YouTube
-        </Anchor>
-      </nav>
-      {/* Right Column - Info and Social */}
-      <section className="flex flex-col gap-2 items-start">
-        <p>
-          &copy;{" "}
-          <span suppressHydrationWarning>{new Date().getFullYear()}</span> The
-          Bikeshed Podcast
-        </p>
-        <Anchor href="https://bsky.app/profile/bikeshedpod.com">
-          <Bluesky className="w-4 h-4 mr-2" /> Follow us on Bluesky
-        </Anchor>
-        <Anchor href="https://discord.gg/fY7mJzvC2H">
-          <Discord className="w-4 h-4 mr-2" /> Join our Discord
-        </Anchor>
-        <p>
-          Created by{" "}
-          <Anchor href={getPreferredSocial(hosts.scott as Host)}>Scott</Anchor>,{" "}
-          <Anchor href={getPreferredSocial(hosts.dillon as Host)}>
-            Dillon
-          </Anchor>
-          , and{" "}
-          <Anchor href={getPreferredSocial(hosts.matt as Host)}>Matt</Anchor>
-        </p>
-      </section>
+    <footer className="site-footer">
+      <div className="wrap">
+        <h2>Get the next argument when it comes out</h2>
+        <ul className="listen-links">
+          <li>
+            <a href="https://podcasts.apple.com/us/podcast/the-bikeshed-pod/id1802688284">
+              <ApplePodcasts /> Apple Podcasts
+            </a>
+          </li>
+          <li>
+            <a href="https://open.spotify.com/show/7njrdM3LvNPnqSftswTkjn?si=5cc424416eaa4b35">
+              <Spotify /> Spotify
+            </a>
+          </li>
+          <li>
+            <a href={youtubeChannelUrl}>
+              <YouTube /> YouTube
+            </a>
+          </li>
+          <li>
+            <a href="/rss.xml">
+              <Rss /> RSS
+            </a>
+          </li>
+        </ul>
+        <div className="footer-base">
+          <p>
+            Tell us we are wrong on{" "}
+            <a href="https://discord.gg/fY7mJzvC2H">
+              <Discord /> Discord
+            </a>{" "}
+            or{" "}
+            <a href="https://bsky.app/profile/bikeshedpod.com">
+              <Bluesky /> Bluesky
+            </a>
+            .
+          </p>
+          <p>
+            &copy; {new Date().getFullYear()} The Bikeshed Podcast, by{" "}
+            <a href={hosts.scott?.socials.website}>Scott</a>,{" "}
+            <a href={hosts.dillon?.socials.website}>Dillon</a>, and{" "}
+            <a href={hosts.matt?.socials.website}>Matt</a>
+          </p>
+        </div>
+        <BlockText text="BIKESHED" className="footer-word" />
+      </div>
     </footer>
   );
 }

@@ -1,6 +1,5 @@
 import { Anchor } from "#components/anchor";
-const label =
-  "font-mono font-bold tracking-widest text-green-700 dark:text-green-400";
+const label = "font-bold";
 export function Stories() {
   return (
     <div className="space-y-7 mt-8">

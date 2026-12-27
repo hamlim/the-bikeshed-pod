@@ -1,0 +1,862 @@
+/*
+ * The Bikeshed site design.
+ *
+ * `src/paints.ts` supplies --wall, --sky, --deep, --on-wall, and --on-sky for
+ * the selected paint. The variables below turn them into surfaces.
+ */
+
+:root {
+  --paper: #ffffff;
+  --ink: var(--deep);
+  --stage: var(--sky);
+  --on-stage: var(--on-sky);
+  --outline: var(--on-sky);
+  --ground: var(--deep);
+  --rule: color-mix(in srgb, var(--ink) 18%, transparent);
+  --bar: var(--wall);
+  --display: "Anybody", "Arial Black", sans-serif;
+}
+
+/* At night the sky goes dark and the lettering keeps its light. */
+:root.dark {
+  color-scheme: dark;
+  --paper: color-mix(in srgb, var(--deep) 55%, #000000);
+  --ink: #f6f3f7;
+  --stage: var(--deep);
+  --on-stage: #ffffff;
+  --outline: color-mix(in srgb, var(--sky) 70%, #ffffff);
+  --ground: color-mix(in srgb, var(--deep) 45%, #000000);
+  --bar: color-mix(in srgb, var(--wall) 75%, #ffffff);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  transition: background-color 0.6s;
+}
+
+#content {
+  flex: 1;
+  outline: none;
+}
+
+:where(a, button, input):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+.hero-line,
+.question-text {
+  font-family: var(--display);
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 5.6vw, 4.5rem);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+}
+
+.wrap {
+  width: min(100% - 2.5rem, 76rem);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+}
+
+.page {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.text-link,
+.page p a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.text-link:hover {
+  text-decoration-thickness: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 50;
+  left: 1rem;
+  top: -5rem;
+  padding: 0.75rem 1rem;
+  background: var(--deep);
+  color: #ffffff;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Header */
+
+.site-header {
+  background: var(--stage);
+  color: var(--on-stage);
+  transition: background-color 0.6s;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  width: min(100% - 2.5rem, 76rem);
+  margin-inline: auto;
+  padding-block: 1.1rem;
+}
+
+.site-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.site-logo svg:first-child {
+  height: 2.1rem;
+}
+
+.site-logo svg:last-child {
+  height: 1.15rem;
+}
+
+/* The shed itself shows the name on a small screen. */
+@media (max-width: 30rem) {
+  .site-logo svg:last-child {
+    display: none;
+  }
+}
+
+.site-links {
+  display: flex;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  font-weight: 650;
+}
+
+.site-links a {
+  padding-block: 0.35rem;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 3px;
+}
+
+.site-links a:hover {
+  text-decoration-line: underline;
+}
+
+/* Hero */
+
+.hero {
+  background: var(--stage);
+  transition: background-color 0.6s;
+  overflow: hidden;
+}
+
+.hero-stage {
+  position: relative;
+  width: min(100% - 1.5rem, 52rem, 88svh);
+  margin-inline: auto;
+}
+
+.shed {
+  display: block;
+  width: 100%;
+}
+
+.shed-painting .shed-coat rect {
+  transform-box: fill-box;
+  transform-origin: top;
+  animation: paint-down 0.55s cubic-bezier(0.6, 0, 0.3, 1) backwards;
+}
+
+@keyframes paint-down {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.shed-gap {
+  stroke: var(--deep);
+  stroke-width: 3;
+  opacity: 0.35;
+}
+
+.shed-letters {
+  fill: var(--sky);
+  transition: fill 0.6s;
+}
+
+.shed-wheel {
+  fill: none;
+  stroke: var(--sky);
+  stroke-width: 3;
+  transform-origin: 500px 134px;
+  transition: stroke 0.6s;
+}
+
+.shed-wheel circle {
+  stroke-width: 11;
+}
+
+.shed-riding .shed-wheel {
+  animation: wheel 3s linear infinite;
+}
+
+@keyframes wheel {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.shed-roof {
+  fill: none;
+  stroke: var(--outline);
+  stroke-width: 30;
+}
+
+.shed-bike {
+  display: none;
+  position: absolute;
+  bottom: 0;
+  left: 94%;
+  width: 34%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--outline);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 78rem) {
+  .shed-bike {
+    display: block;
+  }
+}
+
+.hero-ground {
+  position: relative;
+  background: var(--ground);
+  color: #ffffff;
+  transition: background-color 0.6s;
+  padding: 1.25rem max(1.25rem, (100% - 76rem) / 2) clamp(2.5rem, 5vw, 3.5rem);
+  display: grid;
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+}
+
+.tins {
+  min-width: 0;
+}
+
+.tins legend {
+  font-weight: 650;
+  margin-bottom: 0.75rem;
+}
+
+.tins-row {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 3.75rem));
+  gap: clamp(0.25rem, 1.2vw, 0.8rem);
+}
+
+.tin {
+  padding: 0.35rem 0;
+  transition: transform 0.15s;
+}
+
+.tin svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.tin:hover {
+  transform: translateY(-4px);
+}
+
+.tin[aria-pressed="true"] {
+  transform: translateY(-8px);
+  box-shadow: 0 5px 0 #ffffff;
+}
+
+.tin-handle {
+  fill: none;
+  stroke: #aeb4ba;
+  stroke-width: 2;
+}
+
+.tin-body {
+  fill: #dfe3e6;
+}
+
+.tin-rim {
+  fill: #f8f9fa;
+  stroke: #aeb4ba;
+}
+
+.tins-verdict {
+  margin-top: 0.6rem;
+  min-height: 3.1em;
+  text-wrap: pretty;
+}
+
+.hero-line {
+  font-size: clamp(1.7rem, 3.1vw, 2.6rem);
+}
+
+.hero-latest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.hero-latest p a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 60rem) {
+  .hero-ground {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    padding-top: 1.5rem;
+  }
+}
+
+/* Play button */
+
+.play-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex: none;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.4rem 0.6rem 1.15rem;
+  background: var(--sky);
+  color: var(--on-sky);
+  font-weight: 750;
+  transition: background-color 0.15s;
+}
+
+.play-button:hover {
+  background: color-mix(in srgb, var(--sky) 85%, var(--on-sky));
+}
+
+.play-button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.play-button-icon {
+  width: 3.25rem;
+  padding: 0;
+  justify-content: center;
+}
+
+.play-button .icon-pause,
+.play-button[data-playing] .icon-play {
+  display: none;
+}
+
+.play-button[data-playing] .icon-pause {
+  display: block;
+}
+
+.play-button svg {
+  fill: currentColor;
+}
+
+.shuffle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.25rem;
+  border: 2px solid currentColor;
+  font-weight: 750;
+}
+
+.shuffle:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+
+/* These controls need JavaScript. */
+:root:not(.js) :is(.tins, .shuffle) {
+  display: none;
+}
+
+/* Questions */
+
+.questions {
+  display: grid;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.questions li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1rem clamp(1rem, 3vw, 2.5rem);
+}
+
+.questions .play-button {
+  background: var(--wall);
+  color: var(--on-wall);
+}
+
+.question-text {
+  display: block;
+  font-size: clamp(1.3rem, 2.8vw, 2.1rem);
+  font-weight: 700;
+}
+
+a.question-text:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 0.18em;
+}
+
+.time-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.7rem;
+  /* Room for the label after the longest bar. */
+  padding-right: 4.5rem;
+}
+
+.time-bar > :first-child {
+  flex: none;
+  height: 1.15rem;
+  background: var(--bar);
+  transition: background-color 0.6s;
+}
+
+.time-bar > :last-child {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* Paint chips */
+
+.chip-section {
+  background: var(--stage);
+  color: var(--on-stage);
+  transition: background-color 0.6s;
+}
+
+.section-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.section-row a,
+.recap-link a {
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+}
+
+.chip a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #ffffff;
+  color: #1a1720;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
+  transition: transform 0.18s;
+}
+
+.chip a:hover {
+  transform: translateY(-6px) rotate(-1.2deg);
+}
+
+.chip-color {
+  display: flex;
+  flex: none;
+  align-items: end;
+  aspect-ratio: 1 / 0.86;
+  padding: 0.9rem;
+  background: var(--wall);
+  color: var(--sky);
+}
+
+.chip-color svg {
+  height: 3.5rem;
+}
+
+.chip-label {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.8rem 0.9rem 0.9rem;
+}
+
+.chip-title {
+  font-weight: 700;
+  line-height: 1.22;
+  overflow-wrap: anywhere;
+}
+
+.chip-length {
+  font-size: 0.9375rem;
+  color: #5b5665;
+}
+
+@media (max-width: 32rem) {
+  .chips {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.recap-link {
+  margin-top: 1.75rem;
+}
+
+/* Hosts */
+
+.hosts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 2.5rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.hosts img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin-bottom: 1rem;
+}
+
+.hosts h3 {
+  font-size: 1.375rem;
+  font-weight: 750;
+}
+
+.host-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+.hosts .host-links a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+/* Search, episode list, and about */
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-bottom: 2.5rem;
+}
+
+.search-form {
+  display: flex;
+  width: min(100%, 29rem);
+}
+
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3.25rem;
+  padding-inline: 1rem;
+  border: 3px solid var(--ink);
+  border-right: 0;
+}
+
+.search-form input::placeholder {
+  color: color-mix(in srgb, var(--ink) 65%, transparent);
+}
+
+.search-form button {
+  padding-inline: 1.25rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.about-text {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 40rem;
+  margin-top: 2rem;
+  font-size: 1.1875rem;
+}
+
+.about-hosts {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+/* Episode page */
+
+.episode-header {
+  background: var(--wall);
+  color: var(--on-wall);
+  padding-block: clamp(2rem, 5vw, 4.5rem);
+}
+
+.episode-header .wrap {
+  display: grid;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+}
+
+.episode-number {
+  height: clamp(6rem, 24vw, 9rem);
+  color: var(--sky);
+}
+
+.episode-header h1 {
+  font-size: clamp(2rem, 4.6vw, 3.75rem);
+  overflow-wrap: break-word;
+}
+
+.episode-header p {
+  max-width: 40rem;
+  margin-block: 1.25rem 1.75rem;
+  font-size: 1.125rem;
+}
+
+@media (min-width: 60rem) {
+  .episode-header .wrap {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .episode-number {
+    width: 100%;
+    height: auto;
+    max-height: 22rem;
+  }
+}
+
+.episode-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+@media (min-width: 60rem) {
+  .episode-body {
+    grid-template-columns: minmax(0, 1fr) 16rem;
+  }
+
+  .episode-comments {
+    grid-column: 1;
+  }
+}
+
+.episode-body > .prose > :first-child {
+  margin-top: 0;
+}
+
+.episode-body dt {
+  margin-top: 1.5rem;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+
+.episode-body dt:first-child {
+  margin-top: 0;
+}
+
+.episode-body dd {
+  font-weight: 600;
+  padding-block: 0.15rem;
+}
+
+.episode-comments {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  max-width: 36rem;
+}
+
+/* Footer */
+
+.site-footer {
+  background: var(--wall);
+  color: var(--on-wall);
+  overflow: hidden;
+  padding-top: clamp(3rem, 7vw, 6rem);
+  transition: background-color 0.6s;
+}
+
+.listen-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block: 2rem 3rem;
+}
+
+.listen-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.25rem;
+  background: var(--on-wall);
+  color: var(--wall);
+  font-weight: 750;
+}
+
+.listen-links svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.footer-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+
+.footer-base a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  font-weight: 650;
+}
+
+.footer-base svg {
+  display: inline;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.15em;
+}
+
+.footer-word {
+  width: 100%;
+  margin-top: 2.5rem;
+  margin-bottom: -3.2%;
+  color: var(--sky);
+}
+
+/* Player */
+
+.player[hidden] {
+  display: none;
+}
+
+.player {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem clamp(0.75rem, 3vw, 2.5rem);
+  background: #ffffff;
+  color: #1a1720;
+  border-top: 5px solid var(--wall);
+}
+
+.player-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-title {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-seek {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.player-seek input {
+  flex: 1;
+  min-width: 0;
+  height: 1.5rem;
+  accent-color: var(--deep);
+}
+
+.player-controls {
+  display: flex;
+}
+
+.player-controls button {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  font-weight: 700;
+}
+
+@media (max-width: 40rem) {
+  .player-skip {
+    display: none !important;
+  }
+
+  .player {
+    gap: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

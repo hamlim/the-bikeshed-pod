@@ -235,5 +235,6 @@ public/*.mp3
 /public/styles.css
 /src/episode-content.json
 /public/recap.js
+/public/site.js
 /public/video.js
 /public/clients/

@@ -4,6 +4,10 @@
 The recap chart uses a Hono client component. With JavaScript off, the chart
 links use the `episode` query parameter.
 
+`src/paints.ts` holds the shed colors, their names, and the objections.
+`src/site.ts` adds the paint tins and the audio player to each page. With
+JavaScript off, the play buttons link to the audio files.
+
 For episodes with a Bluesky post, the Worker streams the page first and then
 sends the post and replies as HTML. Hono uses a small inline script to replace
 the thread link. The link stays available if JavaScript is off.
